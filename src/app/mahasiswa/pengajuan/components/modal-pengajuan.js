@@ -13,32 +13,34 @@ export default function ModalPengajuan({ onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 bg-white/75 flex justify-center items-start pt-7 z-50">
-      <div className="bg-[#FAFAFA] w-[1000px] max-h-[90vh] overflow-y-auto shadow-lg p-6 relative border border-gray-200 rounded-xl">
-        {/* Tombol Close */}
-        <div className="-mx-6 px-6 py-3 mb-6 -mt-6 bg-[#EEEEEE] flex items-center justify-between rounded-t-xl border-b">
+    <div className="fixed inset-0 bg-black/50 flex justify-center items-start pt-7 z-50">
+      <div className="bg-[#FAFAFA] w-[1000px] max-h-[90vh] flex flex-col shadow-lg border border-gray-200 rounded-xl overflow-hidden">
+        {/* Header Section */}
+        <div className="bg-[#EEEEEE] px-6 py-3 flex items-center justify-between sticky top-0 z-10">
           <h2 className="text-lg font-bold text-gray-800 m-0">Tambah Pengajuan</h2>
           <button
-            className="text-gray-500 hover:text-gray-700"
+            className="text-gray-500 hover:text-gray-700 cursor-pointer"
             onClick={onClose}
           >
             <span className="material-icons">close</span>
           </button>
         </div>
-
+        
+        {/* Content */}
+        <div className="overflow-y-auto flex-1 p-6">
         {/* Container Dropdown Jenis Pengajuan */}
         <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200 mb-6 ">
-          <label className="block text-sm font-semibold mb-2">
+          <label className="block text-sm text-gray-700 mb-2">
             Jenis Pengajuan <span className="text-red-500">*</span>
           </label>
           <select
             value={jenisPengajuan}
             onChange={(e) => setJenisPengajuan(e.target.value)}
-            className={`border rounded px-3 py-2 w-full cursor-pointer ${!jenisPengajuan ? 'text-gray-400' : 'text-gray-800'}`}
+            className={`border rounded px-3 py-2 w-full cursor-pointer ${!jenisPengajuan ? 'text-gray-400 text-sm' : 'text-gray-800 text-sm'}`}
           >
             <option value="" disabled hidden>Pilih jenis pengajuan...</option>
             {jenisOptions.map((opt) => (
-              <option key={opt} value={opt} className="text-gray-800">
+              <option key={opt} value={opt} className="text-gray-800 text-sm">
                 {opt}
               </option>
             ))}
@@ -47,6 +49,7 @@ export default function ModalPengajuan({ onClose }) {
 
         {/* Menampilkan Form berdasarkan jenis pengajuan */}
         {jenisPengajuan && <FormPengajuan jenis={jenisPengajuan} onClose={onClose} />}
+        </div>
       </div>
     </div>
   );

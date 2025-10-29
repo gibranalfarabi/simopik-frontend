@@ -182,7 +182,7 @@ export default function DashboardMahasiswa() {
 
         {/* Content */}
         <main className="flex-1 px-8 ">
-          <h1 className="text-2xl font-bold mt-6 mb-6 font-poppins">Dashboard</h1>
+          <h1 className="text-xl font-bold mt-6 mb-6 font-poppins">Dashboard</h1>
 
           {/* Card Mahasiswa */}
           <div className="bg-white rounded-lg shadow-lg p-8 mb-10">

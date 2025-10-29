@@ -116,7 +116,7 @@ export default function PengajuanMahasiswa() {
 
         {/* Content */}
         <main className="flex-1 px-8">
-          <h1 className="text-2xl font-bold mt-6 font-poppins">Pengajuan Mahasiswa</h1>
+          <h1 className="text-xl font-bold mt-6 font-poppins">Pengajuan Mahasiswa</h1>
           {/* Action Bar */}
           <div className="flex justify-end mb-3">
             <button className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer" onClick={() => setShowModal(true)}>
@@ -126,7 +126,7 @@ export default function PengajuanMahasiswa() {
 
           <div className="bg-white rounded-lg shadow-lg p-6 mb-10">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-lg font-semibold">Daftar Pengajuan</h2>
+              <h2 className="text-base font-semibold">Daftar Pengajuan</h2>
               <div className="flex items-center">
                 <input
                   type="text"
@@ -153,28 +153,36 @@ export default function PengajuanMahasiswa() {
                 </tr>
               </thead>
               <tbody>
-                {visibleData.map((item) => (
-                  <tr key={item.no} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
-                    <td className="px-3 py-2 text-center">{item.no}</td>
-                    <td className="px-3 py-2">{item.nama}</td>
-                    <td className="px-3 py-2">{item.npm}</td>
-                    <td className="px-3 py-2">{item.prodi}</td>
-                    <td className="px-3 py-2">{item.jenis}</td>
-                    <td className="px-3 py-2 flex items-center space-x-2">
-                      <span className={`w-3 h-3 rounded-full ${statusToColor[item.status] || "bg-gray-400"}`}></span>
-                      <span>{item.status}</span>
-                    </td>
-                    <td className="px-3 py-2 text-center">
-                      <button
-                        className="inline-flex items-center justify-center p-0 text-red-500 hover:text-red-600"
-                        onClick={() => handleDelete(item.no)}
-                        aria-label={`Hapus pengajuan ${item.no}`}
-                      >
-                        <span className="material-icons text-base leading-none">delete</span>
-                      </button>
+                {visibleData.length > 0 ? (
+                  visibleData.map((item) => (
+                    <tr key={item.no} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
+                      <td className="px-3 py-2 text-center">{item.no}</td>
+                      <td className="px-3 py-2">{item.nama}</td>
+                      <td className="px-3 py-2">{item.npm}</td>
+                      <td className="px-3 py-2">{item.prodi}</td>
+                      <td className="px-3 py-2">{item.jenis}</td>
+                      <td className="px-3 py-2 flex items-center space-x-2">
+                        <span className={`w-3 h-3 rounded-full ${statusToColor[item.status] || "bg-gray-400"}`}></span>
+                        <span>{item.status}</span>
+                      </td>
+                      <td className="px-3 py-2 text-center">
+                        <button
+                          className="inline-flex items-center justify-center p-0 text-red-500 hover:text-red-600"
+                          onClick={() => handleDelete(item.no)}
+                          aria-label={`Hapus pengajuan ${item.no}`}
+                        >
+                          <span className="material-icons text-base leading-none">delete</span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="7" className="px-4 py-6 text-center text-gray-500">
+                      Tidak ada data pengajuan
                     </td>
                   </tr>
-                ))}
+                )}
               </tbody>
             </table>
 

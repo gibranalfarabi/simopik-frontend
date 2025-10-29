@@ -26,8 +26,8 @@ export function FormUsulJudul({onClose}) {
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-2 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
-          <h3 className="font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
-          <ul className="list-disc pl-5 text-sm space-y-1">
+          <h3 className="text-blue-700 font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
+          <ul className="list-disc pl-5 text-sm space-y-1 text-blue-700">
             <li>Mahasiswa aktif</li>
             <li>Transkrip nilai resmi dengan jumlah &gt; 110 SKS</li>
             <li>Nilai D maksimal 4 buah dan tanpa nilai E (MK Wajib)</li>
@@ -35,8 +35,8 @@ export function FormUsulJudul({onClose}) {
           </ul>
         </div>
         <div>
-          <h3 className="font-semibold mb-2 text-sm">🗐 Dokumen yang Diperlukan:</h3>
-          <ol className="list-decimal pl-5 text-sm space-y-1">
+          <h3 className="text-blue-700 font-semibold mb-2 text-sm">🗐 Dokumen yang Diperlukan:</h3>
+          <ol className="list-decimal pl-5 text-sm space-y-1 text-blue-700">
             <li>Transkrip Nilai terbaru</li>
             <li>Salinan UKT terakhir yang dilegalisir</li>
             <li>Formulir rekomendasi Dosen Pembimbing Akademik</li>
@@ -52,7 +52,7 @@ export function FormUsulJudul({onClose}) {
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-6">
             <div className="space-y-1">
-              <label className="text-sm font-semibold">IPK <span className="text-red-500">*</span></label>
+              <label className="text-sm text-gray-700">IPK <span className="text-red-500">*</span></label>
               <input 
                 type="number" 
                 step="0.01" 
@@ -61,7 +61,7 @@ export function FormUsulJudul({onClose}) {
               />
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-semibold">Jumlah SKS yang sudah diambil <span className="text-red-500">*</span></label>
+              <label className="text-sm text-gray-700">Jumlah SKS yang sudah diambil <span className="text-red-500">*</span></label>
               <input 
                 type="number" 
                 className="w-full border rounded px-3 py-2 text-sm mt-1" 
@@ -71,7 +71,7 @@ export function FormUsulJudul({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">Judul Skripsi yang Diajukan <span className="text-red-500">*</span></label>
+            <label className="text-sm text-gray-700">Judul Skripsi yang Diajukan <span className="text-red-500">*</span></label>
             <textarea 
               className="w-full border rounded px-3 py-2 text-sm mt-1" 
               rows={3} 
@@ -80,7 +80,7 @@ export function FormUsulJudul({onClose}) {
           </div>
 
           <div className="space-y-1 -mt-2">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Apakah sudah berkonsultasi dengan dosen terkait penelitian? Jika sudah, tuliskan nama dosen tersebut <span className="text-red-500">*</span>
             </label>
             <input 
@@ -92,7 +92,7 @@ export function FormUsulJudul({onClose}) {
 
           {/* Jenis penelitian */}
           <div className="space-y-1">
-            <label className="text-sm font-semibold">Penelitian yang akan dilakukan termasuk kategori berikut: <span className="text-red-500">*</span></label>
+            <label className="text-sm text-gray-700">Penelitian yang akan dilakukan termasuk kategori berikut: <span className="text-red-500">*</span></label>
             <div className="grid grid-cols-3 gap-4 text-sm mt-3">
               <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Proyek Dosen</label>
               <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Mandiri</label>
@@ -101,7 +101,7 @@ export function FormUsulJudul({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Jika penelitian yang akan dilakukan masuk dalam Kategori kerjasama dengan instansi lain, 
               tuliskan nama instansi yang terkait: <span className="text-red-500">*</span>
             </label>
@@ -113,7 +113,7 @@ export function FormUsulJudul({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Usulan Komisi Pembimbing 1 
               (usulan ini bisa menjadi pertimbangan dalam penentuan komisi pembimbing, 
               tetapi keputusan akhirnya tetap berdasarkan bidang keahlian dan kuota setiap dosen) <span className="text-red-500">*</span>
@@ -126,7 +126,7 @@ export function FormUsulJudul({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Usulan Komisi Pembimbing 2 
               (usulan ini bisa menjadi pertimbangan dalam penentuan komisi pembimbing, 
               tetapi keputusan akhirnya tetap berdasarkan bidang keahlian dan kuota setiap dosen) <span className="text-red-500">*</span>
@@ -144,8 +144,8 @@ export function FormUsulJudul({onClose}) {
       <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200">
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-semibold">Berkas Persyaratan Usul Judul No 1-6 <span className="text-red-500">*</span></label><br></br>
-            <label className="text-sm font-light">Scan dokumen secara jelas dan berurut, konversi menjadi file .PDF dengan ukuran maksimal 10 MB</label>
+            <label className="text-sm text-gray-700">Berkas Persyaratan Usul Judul No 1-6 <span className="text-red-500">*</span></label><br></br>
+            <label className="text-xs text-gray-600">Scan dokumen secara jelas dan berurut, konversi menjadi file .PDF dengan ukuran maksimal 10 MB</label>
             <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center text-gray-500 cursor-pointer hover:bg-gray-50 mt-2" onClick={() => document.getElementById('file-upload').click()}>
               <input
                 id="file-upload"

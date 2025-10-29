@@ -26,8 +26,8 @@ export function FormSeminarHasil({onClose}) {
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-2 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
-          <h3 className="font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
-          <ul className="list-disc pl-5 text-sm space-y-1">
+          <h3 className=" text-blue-700 font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
+          <ul className="list-disc pl-5 text-sm space-y-1 text-blue-700">
             <li>Mahasiswa aktif</li>
             <li>Transkrip nilai resmi dengan jumlah &gt; 139 SKS</li>
             <li>Nilai D maksimal 4 buah dan tanpa nilai E (MK Wajib)</li>
@@ -35,8 +35,8 @@ export function FormSeminarHasil({onClose}) {
           </ul>
         </div>
         <div>
-          <h3 className="font-semibold mb-2 text-sm">🗐 Dokumen yang Diperlukan:</h3>
-          <ol className="list-decimal pl-5 text-sm space-y-1">
+          <h3 className="text-blue-700 font-semibold mb-2 text-sm">🗐 Dokumen yang Diperlukan:</h3>
+          <ol className="list-decimal pl-5 text-sm space-y-1 text-blue-700">
             <li>Transkrip Nilai terbaru</li>
             <li>Salinan UKT terakhir yang dilegalisir</li>
             <li>Kartu Kendali hasil skripsi</li>
@@ -55,7 +55,7 @@ export function FormSeminarHasil({onClose}) {
         <div className="space-y-6">
           <div className="grid grid-cols-3 gap-6">
             <div className="space-y-1">
-              <label className="text-sm font-semibold">Tanggal Pendaftaran <span className="text-red-500">*</span></label>
+              <label className="text-sm text-gray-700">Tanggal Pendaftaran <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
                 className="w-full border rounded px-3 py-2 text-sm mt-1" 
@@ -63,7 +63,7 @@ export function FormSeminarHasil({onClose}) {
               />
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-semibold">Tanggal Seminar Hasil <span className="text-red-500">*</span></label>
+              <label className="text-sm text-gray-700">Tanggal Seminar Hasil <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
                 className="w-full border rounded px-3 py-2 text-sm mt-1" 
@@ -71,7 +71,7 @@ export function FormSeminarHasil({onClose}) {
               />
             </div>
             <div className="space-y-1">
-              <label className="text-sm font-semibold">Waktu Pelaksanaan Seminar Hasil <span className="text-red-500">*</span></label>
+              <label className="text-sm text-gray-700">Waktu Pelaksanaan Seminar Hasil <span className="text-red-500">*</span></label>
               <input 
                 type="time" 
                 className="w-full border rounded px-3 py-2 text-sm mt-1" 
@@ -82,7 +82,7 @@ export function FormSeminarHasil({onClose}) {
 
           {/* Ruangan Seminar */}
           <div className="space-y-1">
-            <label className="text-sm font-semibold">Tempat Pelaksanaan Seminar Hasil: <span className="text-red-500">*</span></label>
+            <label className="text-sm text-gray-700">Tempat Pelaksanaan Seminar Hasil: <span className="text-red-500">*</span></label>
             <div className="grid grid-cols-3 gap-4 text-sm mt-3">
               <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Zoom Meeting</label>
               <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Ruang Seminar K</label>
@@ -91,7 +91,7 @@ export function FormSeminarHasil({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">Judul Skripsi <span className="text-red-500">*</span></label>
+            <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
             <textarea 
               className="w-full border rounded px-3 py-2 text-sm mt-1" 
               rows={3} 
@@ -101,7 +101,7 @@ export function FormSeminarHasil({onClose}) {
 
           {/* Dosen-dosen */}
           <div className="space-y-1 -mt-2">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Nama Dosen Pembimbing 1 <span className="text-red-500">*</span>
             </label>
             <input 
@@ -112,7 +112,7 @@ export function FormSeminarHasil({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">
+            <label className="text-sm  text-gray-700">
               Nama Dosen Pembimbing 2 <span className="text-red-500">*</span>
             </label>
             <input 
@@ -123,7 +123,7 @@ export function FormSeminarHasil({onClose}) {
           </div>
 
           <div className="space-y-1">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Nama Dosen Pembahas <span className="text-red-500">*</span>
             </label>
             <input 
@@ -139,8 +139,8 @@ export function FormSeminarHasil({onClose}) {
       <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200">
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-semibold">Berkas Persyaratan Seminar Hasil No 1-9 <span className="text-red-500">*</span></label><br></br>
-            <label className="text-sm font-light">Scan dokumen secara jelas dan berurut, konversi menjadi file .PDF dengan ukuran maksimal 10 MB</label>
+            <label className="text-sm text-gray-700">Berkas Persyaratan Seminar Hasil No 1-9 <span className="text-red-500">*</span></label><br></br>
+            <label className="text-xs text-gray-600">Scan dokumen secara jelas dan berurut, konversi menjadi file .PDF dengan ukuran maksimal 10 MB</label>
             <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center text-gray-500 cursor-pointer hover:bg-gray-50 mt-2" onClick={() => document.getElementById('file-upload').click()}>
               <input
                 id="file-upload"

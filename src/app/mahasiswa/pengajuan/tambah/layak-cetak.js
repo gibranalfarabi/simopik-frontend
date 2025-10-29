@@ -26,8 +26,8 @@ export function FormLayakCetak({onClose}) {
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-1 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
-          <h3 className="font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
-          <ul className="list-disc pl-5 text-sm space-y-1">
+          <h3 className="text-blue-700 font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
+          <ul className="list-disc pl-5 text-sm space-y-1 text-blue-700">
             <li>Skripsi yang dikumpulkan adalah skripsi yang sudah dilengkapi tanda tangan pada lembar pengesahannya</li>
             <li>File diunggah dengan format PDF. Ukuran file maksimal 10MB jika ukuran 
                 file terlalu besar boleh dicompress terlebih dahulu</li>
@@ -40,7 +40,7 @@ export function FormLayakCetak({onClose}) {
       <div className="bg-white p-6 pb-8 rounded-lg border border-gray-200">
         <div className="space-y-6">
           <div className="space-y-1">
-            <label className="text-sm font-semibold">
+            <label className="text-sm text-gray-700">
               Angkatan (Tulis tahunnya saja, contoh: 2020) <span className="text-red-500">*</span>
             </label>
             <input 
@@ -56,8 +56,8 @@ export function FormLayakCetak({onClose}) {
       <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200">
         <div className="space-y-4">
           <div>
-            <label className="text-sm font-semibold">Unggah Skripsi <span className="text-red-500">*</span></label><br></br>
-            <label className="text-sm font-light">Upload dokumen dengan format .PDF maksimal 10 MB</label>
+            <label className="text-sm text-gray-700">Unggah Skripsi <span className="text-red-500">*</span></label><br></br>
+            <label className="text-xs text-gray-600">Upload dokumen dengan format .PDF maksimal 10 MB</label>
             <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center text-gray-500 cursor-pointer hover:bg-gray-50 mt-2" onClick={() => document.getElementById('file-upload').click()}>
               <input
                 id="file-upload"
