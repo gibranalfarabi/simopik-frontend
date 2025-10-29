@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import ModalPengajuan from "./components/modal-pengajuan";
 
 export default function PengajuanMahasiswa() {
   const [openProfile, setOpenProfile] = useState(false);
@@ -11,6 +12,7 @@ export default function PengajuanMahasiswa() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [query, setQuery] = useState("");
+  const [showModal, setShowModal] = useState(false);
 
   const statusToColor = {
     Disetujui: "bg-green-500",
@@ -117,7 +119,7 @@ export default function PengajuanMahasiswa() {
           <h1 className="text-2xl font-bold mt-6 font-poppins">Pengajuan Mahasiswa</h1>
           {/* Action Bar */}
           <div className="flex justify-end mb-3">
-            <button className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-500">
+            <button className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer" onClick={() => setShowModal(true)}>
               + Tambah
             </button>
           </div>
@@ -223,6 +225,7 @@ export default function PengajuanMahasiswa() {
           © 2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
         </footer>
       </div>
+      {showModal && <ModalPengajuan onClose={() => setShowModal(false)} />}
     </div>
   );
 }

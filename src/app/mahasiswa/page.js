@@ -1,11 +1,24 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 import Link from "next/link";
 
 export default function DashboardMahasiswa() {
   const [openProfile, setOpenProfile] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const profileRef = useRef(null);
+  const [user, setUser] = useState(null);
+  const router = useRouter();
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      router.push('/login');
+    } catch (error) {
+      console.error('Error saat logout:', error);
+    }
+  };
 
   // UI berbasis data untuk mengurangi duplikasi
   const navItems = [
@@ -42,20 +55,32 @@ export default function DashboardMahasiswa() {
   ];
 
   useEffect(() => {
+    // Ambil data user dari localStorage
+    const userData = typeof window !== 'undefined' ? localStorage.getItem('user') : null;
+    if (userData) {
+      setUser(JSON.parse(userData));
+    }
+
     function handleClickOutside(event) {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setOpenProfile(false);
       }
     }
+
     if (openProfile) {
       document.addEventListener("mousedown", handleClickOutside);
     } else {
       document.removeEventListener("mousedown", handleClickOutside);
     }
+    
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [openProfile]);
+
+  if (!user) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <div className="min-h-screen flex bg-[#FAFAFA]">
@@ -143,13 +168,13 @@ export default function DashboardMahasiswa() {
                   Profil
                 </Link>
                 <hr className="my-2 border-gray-200" />
-                <Link
-                  href="/login"
+                <button
+                  onClick={handleLogout}
                   className="flex items-center gap-3 w-full text-left px-5 py-2 text-gray-700 hover:bg-gray-100 transition rounded-none"
                 >
                   <span className="material-icons text-lg text-gray-400">logout</span>
                   Keluar
-                </Link>
+                </button>
               </div>
             )}
           </div>
@@ -166,10 +191,18 @@ export default function DashboardMahasiswa() {
                 <img src="/avatar.png" alt="Avatar" />
               </div>
               <div>
-                <div className="font-bold text-lg mb-2">Dimas Hidayanto Naim</div>
-                <div className="text-sm text-gray-700 mb-1">NPM. 2115061034 (Aktif)</div>
-                <div className="text-sm text-gray-700 mb-1">S1 – Teknik Informatika</div>
-                <div className="text-sm text-gray-700 mb-1">Semester 7</div>
+                <div className="font-bold text-lg mb-2">
+                  {user.name || 'Nama Mahasiswa'}
+                </div>
+                <div className="text-sm text-gray-700 mb-1">
+                  NPM. {user.npm || 'NPM Mahasiswa'} (Aktif)
+                </div>
+                <div className="text-sm text-gray-700 mb-1">
+                  {user.program_studi || 'Program Studi'}
+                </div>
+                <div className="text-sm text-gray-700 mb-1">
+                  Semester {user.semester || '0'}
+                </div>
               </div>
               <div className="text-sm mt-9 ml-30 space-y-1">
                 <div className="flex">

@@ -6,7 +6,13 @@ import Link from "next/link";
 export default function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.simopik.biz.id";
+  
   return (
     <div
       className="min-h-screen flex flex-col bg-cover bg-center"
@@ -57,7 +63,31 @@ export default function Register() {
               </h2>
               <p className="text-center text-gray-600 mb-6">Buat akun baru untuk mengakses sistem</p>
 
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+              <form
+                className="space-y-4"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!name || !email || !password || !confirmPassword) {
+                    throw new Error("Semua field wajib diisi");
+                  }
+                  if (password !== confirmPassword) {
+                    throw new Error("Konfirmasi password tidak cocok");
+                  }
+                  setLoading(true);
+                  const res = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ name, email, password, confirmPassword }),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) {
+                    throw new Error(data?.message || "Registrasi gagal");
+                  }
+                  setLoading(false);
+                }}
+              >
                 {/* Nama Lengkap */}
                 <div>
                   <label className="block text-black text-sm mb-1">Nama Lengkap</label>
@@ -67,6 +97,8 @@ export default function Register() {
                       type="text"
                       placeholder="Masukkan nama lengkap"
                       className="w-full py-2 outline-none text-sm"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                     />
                   </div>
                 </div>
@@ -77,9 +109,11 @@ export default function Register() {
                 <div className="flex items-center border rounded px-3">
                     <span className="material-icons text-gray-400 mr-2">email</span>
                     <input
-                    type="email"
-                    placeholder="Masukkan email"
-                    className="w-full py-2 outline-none text-sm"
+                      type="email"
+                      placeholder="Masukkan email"
+                      className="w-full py-2 outline-none text-sm"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                     />
                 </div>
                 </div>
@@ -90,9 +124,11 @@ export default function Register() {
                 <div className="flex items-center border rounded px-3">
                     <span className="material-icons text-gray-400 mr-2">lock</span>
                     <input
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Masukkan password"
-                    className="w-full py-2 outline-none text-sm"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Masukkan password"
+                      className="w-full py-2 outline-none text-sm"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
                     />
                     <span
                     className="material-icons text-gray-400 ml-2 cursor-pointer select-none"
@@ -109,9 +145,11 @@ export default function Register() {
                     <div className="flex items-center border rounded px-3">
                         <span className="material-icons text-gray-400 mr-2">lock</span>
                         <input
-                        type={showConfirm ? "text" : "password"}
-                        placeholder="Konfirmasi password"
-                        className="w-full py-2 outline-none text-sm"
+                          type={showConfirm ? "text" : "password"}
+                          placeholder="Konfirmasi password"
+                          className="w-full py-2 outline-none text-sm"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
                         />
                         <span
                         className="material-icons text-gray-400 ml-2 cursor-pointer select-none"
@@ -132,9 +170,10 @@ export default function Register() {
                 {/* Button Daftar */}
                 <button
                   type="submit"
-                  className="w-full bg-[#3F87F5] text-white py-3 rounded-lg font-semibold mt-2 hover:bg-blue-400 cursor-pointer"
+                  disabled={loading}
+                  className="w-full bg-[#3F87F5] text-white py-3 rounded-lg font-semibold mt-2 hover:bg-blue-400 cursor-pointer disabled:opacity-60"
                 >
-                  Daftar
+                  {loading ? "Memproses..." : "Daftar"}
                 </button>
               </form>
             </div>

@@ -1,12 +1,16 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
- 
 
 export default function Login() {
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.simopik.biz.id";  
+  const router = useRouter();
 
   return (
     <div
@@ -42,7 +46,48 @@ export default function Login() {
             Gunakan email untuk masuk
           </p>
 
-          <form className="space-y-4">
+          <form
+            className="space-y-4"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setMessage("");
+              if (!email || !password) {
+                throw new Error("Email dan password wajib diisi");
+              }
+              setLoading(true);
+              const res = await fetch(`${API_BASE}/api/auth/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+              });
+              const data = await res.json();
+              if (!res.ok) {
+                throw new Error(data?.message || "Login gagal");
+              }
+              setMessage(data?.message || "Login berhasil");
+              if (data?.token) {
+                try { localStorage.setItem("token", data.token); } catch {}
+              }
+              if (data?.user) {
+                try { 
+                  localStorage.setItem("user", JSON.stringify(data.user)); 
+                } catch (error) {
+                  console.error("Gagal menyimpan data user:", error);
+                }
+              }
+              const role = data?.user?.role;
+              if (role === "mahasiswa") {
+                router.push("/mahasiswa");
+              } else if (role === "admin") {
+                router.push("/admin");
+              } else if (role && role.toLowerCase().includes("dosen")) {
+                router.push("/dosen-pembimbing");
+              } else {
+                router.push("/");
+              }
+              setLoading(false);
+            }}
+          >
             {/* Email */}
             <div>
               <label className="block text-black text-sm mb-1">Email</label>
@@ -52,6 +97,8 @@ export default function Login() {
                   type="email"
                   placeholder="Masukkan email"
                   className="w-full py-2 outline-none text-sm"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
             </div>
@@ -86,11 +133,13 @@ export default function Login() {
             </div>
 
             {/* Tombol Masuk */}
+            {message && <p className="text-green-600 text-sm">{message}</p>}
             <button
               type="submit"
-              className="w-full bg-[#3F87F5] text-white py-2 rounded font-semibold mt-2 hover:bg-blue-400 cursor-pointer"
+              disabled={loading}
+              className="w-full bg-[#3F87F5] text-white py-2 rounded font-semibold mt-2 hover:bg-blue-400 cursor-pointer disabled:opacity-60"
             >
-              Masuk
+              {loading ? "Memproses..." : "Masuk"}
             </button>
           </form>
         </div>
