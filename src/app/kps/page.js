@@ -74,17 +74,6 @@ export default function DashboardKPS() {
             </li>
             <li>
               <a
-                href="/kps/validasi-penelitian"
-                className={`flex items-center ${
-                  sidebarOpen ? "px-4 py-3" : "justify-center py-3"
-                } rounded-lg text-white hover:bg-[#0026A0]`}
-              >
-                <span className="material-icons mr-3 text-2xl">assignment_turned_in</span>
-                {sidebarOpen && "Validasi Pelaksanaan Penelitian"}
-              </a>
-            </li>
-            <li>
-              <a
                 href="/kps/kuota-pembimbing"
                 className={`flex items-center ${
                   sidebarOpen ? "px-4 py-3" : "justify-center py-3"
