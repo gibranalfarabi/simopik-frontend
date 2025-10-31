@@ -1,10 +1,47 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export function FormUsulJudul({onClose}) {
+export function FormUsulJudul({ onClose, initialData = {}, onSave, isEditMode = false }) {
+  const [formData, setFormData] = useState({
+    ipk: '',
+    sks: '',
+    judul: '',
+    dosenKonsultasi: '',
+    kategori: '',
+    instansi: '',
+    pembimbing1: '',
+    pembimbing2: '',
+    status: 'Diajukan',
+    tanggal: new Date().toLocaleDateString('id-ID'),
+    jenis: 'Usul Judul Penelitian'
+  });
+  
   const [isVerified, setIsVerified] = useState(false);
   const [file, setFile] = useState(null);
+
+  // Initialize form with initialData when in edit mode
+  useEffect(() => {
+    if (isEditMode && initialData) {
+      setFormData(prev => ({
+        ...prev,
+        ...initialData,
+        // Ensure these fields have default values if not provided
+        status: initialData.status || 'Diajukan',
+        tanggal: initialData.tanggal || new Date().toLocaleDateString('id-ID'),
+        jenis: initialData.jenis || 'Usul Judul Penelitian'
+      }));
+      setIsVerified(true); // Assume verified for edits
+    }
+  }, [isEditMode, initialData]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
 
   const handleVerificationChange = (e) => {
     setIsVerified(e.target.checked);
@@ -18,11 +55,28 @@ export function FormUsulJudul({onClose}) {
 
   const removeFile = () => {
     setFile(null);
-    document.getElementById('file-upload').value = '';
+    const fileInput = document.getElementById('file-upload');
+    if (fileInput) fileInput.value = '';
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!isVerified) return;
+    
+    const submissionData = {
+      ...formData,
+      file: file || initialData.file,
+      status: isEditMode ? initialData.status : 'Diajukan',
+      id: isEditMode ? initialData.id : Date.now(),
+      tanggal: isEditMode ? initialData.tanggal : new Date().toLocaleDateString('id-ID')
+    };
+    
+    onSave(submissionData, isEditMode ? initialData.id : null);
+    onClose();
   };
 
   return (
-    <div className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-2 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
@@ -52,20 +106,31 @@ export function FormUsulJudul({onClose}) {
         <div className="space-y-6">
           <div className="grid grid-cols-2 gap-6">
             <div className="space-y-1">
-              <label className="text-sm text-gray-700">IPK <span className="text-red-500">*</span></label>
+              <label className="text-sm text-gray-700">IPK (Contoh: 3,50) <span className="text-red-500">*</span></label>
               <input 
                 type="number" 
+                name="ipk"
                 step="0.01" 
-                className="w-full border rounded px-3 py-2 text-sm mt-1" 
+                min="0"
+                max="4"
+                value={formData.ipk}
+                onChange={handleInputChange}
+                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 placeholder="Masukkan IPK" 
+                required
               />
             </div>
             <div className="space-y-1">
               <label className="text-sm text-gray-700">Jumlah SKS yang sudah diambil <span className="text-red-500">*</span></label>
               <input 
                 type="number" 
-                className="w-full border rounded px-3 py-2 text-sm mt-1" 
+                name="sks"
+                min="0"
+                value={formData.sks}
+                onChange={handleInputChange}
+                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 placeholder="Masukkan jumlah SKS" 
+                required
               />
             </div>
           </div>
@@ -73,9 +138,13 @@ export function FormUsulJudul({onClose}) {
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi yang Diajukan <span className="text-red-500">*</span></label>
             <textarea 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              name="judul"
+              value={formData.judul}
+              onChange={handleInputChange}
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               rows={3} 
               placeholder="Masukkan judul skripsi..." 
+              required
             />
           </div>
 
@@ -85,8 +154,12 @@ export function FormUsulJudul({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              name="dosenKonsultasi"
+              value={formData.dosenKonsultasi}
+              onChange={handleInputChange}
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
@@ -94,9 +167,37 @@ export function FormUsulJudul({onClose}) {
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Penelitian yang akan dilakukan termasuk kategori berikut: <span className="text-red-500">*</span></label>
             <div className="grid grid-cols-3 gap-4 text-sm mt-3">
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Proyek Dosen</label>
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Mandiri</label>
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Kerjasama</label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="kategori" 
+                  value="Proyek Dosen"
+                  checked={formData.kategori === 'Proyek Dosen'}
+                  onChange={handleInputChange}
+                  required
+                /> 
+                Proyek Dosen
+              </label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="kategori" 
+                  value="Mandiri"
+                  checked={formData.kategori === 'Mandiri'}
+                  onChange={handleInputChange}
+                /> 
+                Mandiri
+              </label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="kategori" 
+                  value="Kerjasama"
+                  checked={formData.kategori === 'Kerjasama'}
+                  onChange={handleInputChange}
+                /> 
+                Kerjasama
+              </label>
             </div>
           </div>
 
@@ -107,8 +208,19 @@ export function FormUsulJudul({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
-              placeholder="Masukkan nama instansi" 
+              name="instansi"
+              value={formData.instansi || ''}
+              onChange={handleInputChange}
+              disabled={formData.kategori !== 'Kerjasama'}
+              className={`w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1 ${
+                formData.kategori !== 'Kerjasama' ? 'bg-gray-100' : ''
+              }`}
+              placeholder={
+                formData.kategori === 'Kerjasama' 
+                  ? 'Masukkan nama instansi' 
+                  : 'Hanya untuk kategori Kerjasama'
+              }
+              required={formData.kategori === 'Kerjasama'}
             />
           </div>
 
@@ -120,8 +232,12 @@ export function FormUsulJudul({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              name="pembimbing1"
+              value={formData.pembimbing1}
+              onChange={handleInputChange}
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
@@ -133,8 +249,12 @@ export function FormUsulJudul({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              name="pembimbing2"
+              value={formData.pembimbing2}
+              onChange={handleInputChange}
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
         </div>
@@ -220,9 +340,9 @@ export function FormUsulJudul({onClose}) {
           }`}
           disabled={!isVerified}
         >
-          Submit
+          {isEditMode ? 'Update' : 'Submit'}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

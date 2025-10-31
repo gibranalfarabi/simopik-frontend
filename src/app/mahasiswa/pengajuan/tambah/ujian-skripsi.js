@@ -83,7 +83,7 @@ export function FormUjianSkripsi({onClose}) {
               <label className="text-sm text-gray-700">Tanggal Pendaftaran <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
-                className="w-full border rounded px-3 py-2 text-sm mt-1" 
+                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 required
               />
             </div>
@@ -91,7 +91,7 @@ export function FormUjianSkripsi({onClose}) {
               <label className="text-sm text-gray-700">Tanggal Ujian Skripsi <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
-                className="w-full border rounded px-3 py-2 text-sm mt-1" 
+                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 required
               />
             </div>
@@ -99,7 +99,7 @@ export function FormUjianSkripsi({onClose}) {
               <label className="text-sm text-gray-700">Waktu Pelaksanaan Ujian Skripsi <span className="text-red-500">*</span></label>
               <input 
                 type="time" 
-                className="w-full border rounded px-3 py-2 text-sm mt-1" 
+                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 required
               />
             </div>
@@ -118,7 +118,7 @@ export function FormUjianSkripsi({onClose}) {
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
             <textarea 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               rows={3} 
               placeholder="Masukkan judul skripsi..." 
             />
@@ -131,7 +131,7 @@ export function FormUjianSkripsi({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
             />
           </div>
@@ -142,7 +142,7 @@ export function FormUjianSkripsi({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
             />
           </div>
@@ -153,7 +153,7 @@ export function FormUjianSkripsi({onClose}) {
             </label>
             <input 
               type="text" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
             />
           </div>
@@ -165,7 +165,7 @@ export function FormUjianSkripsi({onClose}) {
                 </label>
                 <input 
                     type="number" 
-                    className="w-full border rounded px-3 py-2 text-sm mt-1" 
+                    className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                     placeholder="Masukkan skor TOEFL" 
                 />
             </div>

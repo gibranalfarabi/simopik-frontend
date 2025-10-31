@@ -31,12 +31,20 @@ function Placeholder({ title, onClose }) {
   );
 }
 
-export default function FormPengajuan({ jenis, onClose }) {
+export default function FormPengajuan({ jenis, onClose, initialData, onSave, isEditMode = false }) {
   if (!jenis) return null;
-  if (jenis === "Usul Judul Penelitian") return <FormUsulJudul onClose={onClose} />;
-  if (jenis === "Seminar Proposal Penelitian (Kolokium)") return <FormSeminarProposal onClose={onClose} />;
-  if (jenis === "Seminar Hasil Penelitian") return <FormSeminarHasil onClose={onClose} />;
-  if (jenis === "Ujian Skripsi") return <FormUjianSkripsi onClose={onClose} />;
-  if (jenis === "Layak Cetak Skripsi") return <FormLayakCetak onClose={onClose} />;
+  
+  const commonProps = {
+    onClose,
+    initialData: initialData || {},
+    onSave,
+    isEditMode
+  };
+
+  if (jenis === "Usul Judul Penelitian") return <FormUsulJudul {...commonProps} />;
+  if (jenis === "Seminar Proposal Penelitian (Kolokium)") return <FormSeminarProposal {...commonProps} />;
+  if (jenis === "Seminar Hasil Penelitian") return <FormSeminarHasil {...commonProps} />;
+  if (jenis === "Ujian Skripsi") return <FormUjianSkripsi {...commonProps} />;
+  if (jenis === "Layak Cetak Skripsi") return <FormLayakCetak {...commonProps} />;
   return null;
 }

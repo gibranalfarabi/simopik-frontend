@@ -8,35 +8,74 @@ export default function Bimbingan() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const profileRef = useRef(null);
 
-  // State for bimbingan data (initially empty)
+  // State for bimbingan data
   const [showModal, setShowModal] = useState(false);
+  const [editingBimbingan, setEditingBimbingan] = useState(null);
   const [bimbinganData, setBimbinganData] = useState([]);
+
+  // Current logged in user (in a real app, this would come from auth context)
+  const currentUser = {
+    id: 1,
+    name: "Gibran Alfarabi",
+    npm: "2115061034"
+  };
+
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [query, setQuery] = useState("");
 
-  const handleDelete = (no) => {
+  const handleDelete = (id) => {
     setBimbinganData((prev) => {
-      const updated = prev.filter((item) => item.no !== no);
+      const updated = prev.filter((item) => item.id !== id);
       const newTotalPages = Math.ceil(updated.length / itemsPerPage) || 1;
       setCurrentPage((p) => Math.min(p, newTotalPages));
       return updated;
     });
   };
 
-  const handleAddBimbingan = (newBimbingan) => {
-    setBimbinganData(prev => [
-      {
-        ...newBimbingan,
-        // Format the date for display
-        tanggal: new Date(newBimbingan.tanggal).toLocaleDateString('id-ID', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric'
-        })
-      },
-      ...prev
-    ]);
+  const handleSaveBimbingan = (bimbinganData, id) => {
+    if (id) {
+      // Update existing bimbingan
+      setBimbinganData(prev => 
+        prev.map(item => 
+          item.id === id 
+            ? { 
+                ...item,
+                ...bimbinganData,
+                id: id,
+                userId: currentUser.id,
+                nama: currentUser.name,
+                npm: currentUser.npm
+              } 
+            : item
+        )
+      );
+    } else {
+      // Add new bimbingan
+      const bimbinganWithId = {
+        ...bimbinganData,
+        id: Date.now(),
+        nama: currentUser.name,
+        npm: currentUser.npm,
+        status: 'Menunggu',
+        peranDosen: bimbinganData.peranDosen || 'Dosen Pembimbing 1',
+        file: bimbinganData.file || null
+      };
+      
+      setBimbinganData(prev => [bimbinganWithId, ...prev]);
+    }
+    setShowModal(false);
+    setEditingBimbingan(null);
+  };
+
+  const handleEdit = (bimbingan) => {
+    setEditingBimbingan(bimbingan);
+    setShowModal(true);
+  };
+
+  const handleAddNew = () => {
+    setEditingBimbingan(null);
+    setShowModal(true);
   };
 
   useEffect(() => {
@@ -49,10 +88,11 @@ export default function Bimbingan() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [openProfile]);
 
+  // Filter data by search query
   const q = query.trim().toLowerCase();
   const filteredData = q
     ? bimbinganData.filter((item) =>
-        [item.no, item.nama, item.tanggal, item.dosen, item.keterangan, item.status]
+        [item.nama, item.dosen, item.peranDosen, item.keterangan, item.file]
           .map((v) => String(v).toLowerCase())
           .some((text) => text.includes(q))
       )
@@ -62,11 +102,17 @@ export default function Bimbingan() {
     setCurrentPage(1);
   }, [query]);
 
+  // Pagination logic
   const totalItems = filteredData.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
   const startIndex = totalItems === 0 ? 0 : (currentPage - 1) * itemsPerPage;
   const endIndex = Math.min(startIndex + itemsPerPage, totalItems);
-  const visibleData = filteredData.slice(startIndex, endIndex);
+  const visibleData = filteredData
+    .slice(startIndex, endIndex)
+    .map((item, index) => ({
+      ...item,
+      no: startIndex + index + 1 // Update the 'no' based on pagination
+    }));
 
   return (
     <div className="min-h-screen flex bg-[#FAFAFA]">
@@ -124,8 +170,8 @@ export default function Bimbingan() {
           <h1 className="text-xl font-bold mt-6 font-poppins">Bimbingan Mahasiswa</h1>
           {/* Action Bar */}
           <div className="flex justify-end mb-3">
-            <button 
-              onClick={() => setShowModal(true)}
+            <button
+              onClick={handleAddNew}
               className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer"
             >
               + Tambah
@@ -152,35 +198,51 @@ export default function Bimbingan() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-gray-100 text-left">
-                    <th className="px-4 py-3">No</th>
-                    <th className="px-4 py-3">Nama</th>
-                    <th className="px-4 py-3">Tanggal</th>
-                    <th className="px-4 py-3">Dosen yang Dituju</th>
-                    <th className="px-4 py-3">Keterangan</th>
-                    <th className="px-4 py-3">Aksi</th>
+                    <th className="px-4 py-3 w-[40px]">No</th>
+                    <th className="px-4 py-3 w-[130px]">Nama</th>
+                    <th className="px-4 py-3 w-[100px]">Tanggal</th>
+                    <th className="px-4 py-3 w-[190px]">Dosen yang Dituju</th>
+                    <th className="px-4 py-3 w-[130px]">Peran Dosen</th>
+                    <th className="px-4 py-3 w-[230px]">Keterangan</th>
+                    <th className="px-4 py-3 pl-6">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {visibleData.length > 0 ? (
                     visibleData.map((item) => (
-                      <tr key={item.no} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
+                      <tr key={item.id} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
                         <td className="px-4 py-3 text-center">{item.no}</td>
                         <td className="px-4 py-3">{item.nama}</td>
-                        <td className="px-4 py-3">{new Date(item.tanggal).toLocaleDateString('id-ID', {
-                          day: '2-digit',
-                          month: '2-digit',
-                          year: 'numeric'
-                        })}</td>
+                        <td className="px-4 py-3">
+                          {new Date(item.tanggal).toLocaleDateString('id-ID', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            year: 'numeric'
+                          })}
+                        </td>
                         <td className="px-4 py-3">{item.dosen}</td>
+                        <td className="px-4 py-3">{item.peranDosen || '-'}</td>
                         <td className="px-4 py-3">{item.keterangan}</td>
                         <td className="px-4 py-3">
-                          <div className="flex items-center space-x-2">
-                            <button
-                              className="text-red-500 hover:text-red-700"
-                              onClick={() => handleDelete(item.no)}
-                              aria-label={`Hapus bimbingan ${item.no}`}
+                          <div className="flex space-x-2">
+                            <button 
+                              className="text-blue-500 hover:text-blue-700 cursor-pointer"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleEdit(item);
+                              }}
                             >
-                              <span className="material-icons text-base">delete</span>
+                              <span className="material-icons text-lg">edit</span>
+                            </button>
+                            <button 
+                              className="text-red-500 hover:text-red-700 cursor-pointer"
+                              onClick={() => {
+                                if (window.confirm('Apakah Anda yakin ingin menghapus bimbingan ini?')) {
+                                  setBimbinganData(prev => prev.filter(b => b.id !== item.id));
+                                }
+                              }}
+                            >
+                              <span className="material-icons text-lg">delete</span>
                             </button>
                           </div>
                         </td>
@@ -198,7 +260,7 @@ export default function Bimbingan() {
             </div>
 
             <p className="text-xs text-gray-600 mt-3">
-              Menampilkan {totalItems === 0 ? 0 : startIndex + 1}–{totalItems === 0 ? 0 : endIndex} dari {totalItems} pengajuan
+              Menampilkan {totalItems === 0 ? 0 : startIndex + 1} – {totalItems === 0 ? 0 : endIndex} dari {totalItems} bimbingan
             </p>
 
             {/* Pagination */}
@@ -241,13 +303,18 @@ export default function Bimbingan() {
 
         {/* Footer */}
         <footer className="bg-[#EEEEEE] py-5 mt-6 shadow text-center text-xs text-gray-800">
-          © 2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
+          2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
         </footer>
       </div>
       {showModal && (
         <ModalBimbingan 
-          onClose={() => setShowModal(false)} 
-          onAddBimbingan={handleAddBimbingan}
+          onClose={() => {
+            setShowModal(false);
+            setEditingBimbingan(null);
+          }} 
+          onSave={handleSaveBimbingan}
+          initialData={editingBimbingan}
+          isEditMode={!!editingBimbingan}
         />
       )}
     </div>

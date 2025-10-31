@@ -8,11 +8,13 @@ export default function PengajuanMahasiswa() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const profileRef = useRef(null);
 
+  // State for pengajuan data
   const [pengajuanData, setPengajuanData] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [query, setQuery] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const [editingPengajuan, setEditingPengajuan] = useState(null);
 
   const statusToColor = {
     Disetujui: "bg-green-500",
@@ -21,13 +23,58 @@ export default function PengajuanMahasiswa() {
     Ditolak: "bg-red-500",
   };
 
-  const handleDelete = (no) => {
-    setPengajuanData((prev) => {
-      const updated = prev.filter((item) => item.no !== no);
-      const newTotalPages = Math.ceil(updated.length / itemsPerPage) || 1;
-      setCurrentPage((p) => Math.min(p, newTotalPages));
-      return updated;
-    });
+  // Handle save pengajuan (both add and edit)
+  const handleSavePengajuan = (pengajuanData, id) => {
+    if (id) {
+      // Update existing pengajuan
+      setPengajuanData(prev => 
+        prev.map(item => 
+          item.id === id 
+            ? { 
+                ...item,
+                ...pengajuanData,
+                id: id, // Preserve the original ID
+                status: item.status, // Preserve the original status
+                tanggal: item.tanggal // Preserve the original date
+              } 
+            : item
+        )
+      );
+    } else {
+      // Add new pengajuan
+      const newPengajuan = {
+        ...pengajuanData,
+        id: Date.now(),
+        no: pengajuanData.length > 0 ? Math.max(...pengajuanData.map(p => p.no)) + 1 : 1,
+        status: 'Diajukan',
+        tanggal: new Date().toLocaleDateString('id-ID')
+      };
+      
+      setPengajuanData(prev => [newPengajuan, ...prev]);
+    }
+    setShowModal(false);
+    setEditingPengajuan(null);
+  };
+
+  // Handle edit pengajuan
+  const handleEdit = (pengajuan) => {
+    // Create a copy of the pengajuan data to avoid reference issues
+    const pengajuanData = { ...pengajuan };
+    setEditingPengajuan(pengajuanData);
+    setShowModal(true);
+  };
+
+  // Handle add new button click
+  const handleAddNew = () => {
+    setEditingPengajuan(null);
+    setShowModal(true);
+  };
+
+  // Handle delete pengajuan
+  const handleDelete = (id) => {
+    if (window.confirm('Apakah Anda yakin ingin menghapus pengajuan ini?')) {
+      setPengajuanData(prev => prev.filter(item => item.id !== id));
+    }
   };
 
   useEffect(() => {
@@ -39,8 +86,6 @@ export default function PengajuanMahasiswa() {
     if (openProfile) document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [openProfile]);
-
-  
 
   // Filter data by search query (case-insensitive) across several columns
   const q = query.trim().toLowerCase();
@@ -119,7 +164,10 @@ export default function PengajuanMahasiswa() {
           <h1 className="text-xl font-bold mt-6 font-poppins">Pengajuan Mahasiswa</h1>
           {/* Action Bar */}
           <div className="flex justify-end mb-3">
-            <button className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer" onClick={() => setShowModal(true)}>
+            <button 
+              className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer" 
+              onClick={handleAddNew}
+            >
               + Tambah
             </button>
           </div>
@@ -149,7 +197,7 @@ export default function PengajuanMahasiswa() {
                   <th className="px-3 py-2">Program Studi</th>
                   <th className="px-3 py-2">Jenis Pengajuan</th>
                   <th className="px-3 py-2">Status</th>
-                  <th className="px-3 py-2">Aksi</th>
+                  <th className="px-3 py-2 pl-6">Aksi</th>
                 </tr>
               </thead>
               <tbody>
@@ -165,14 +213,27 @@ export default function PengajuanMahasiswa() {
                         <span className={`w-3 h-3 rounded-full ${statusToColor[item.status] || "bg-gray-400"}`}></span>
                         <span>{item.status}</span>
                       </td>
-                      <td className="px-3 py-2 text-center">
-                        <button
-                          className="inline-flex items-center justify-center p-0 text-red-500 hover:text-red-600"
-                          onClick={() => handleDelete(item.no)}
-                          aria-label={`Hapus pengajuan ${item.no}`}
-                        >
-                          <span className="material-icons text-base leading-none">delete</span>
-                        </button>
+                      <td className="px-3 py-2">
+                        <div className="flex items-center space-x-2">
+                          <button 
+                            className="text-blue-500 hover:text-blue-700 cursor-pointer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleEdit(item);
+                            }}
+                          >
+                            <span className="material-icons text-lg">edit</span>
+                          </button>
+                          <button 
+                            className="text-red-500 hover:text-red-700 cursor-pointer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleDelete(item.no);
+                            }}
+                          >
+                            <span className="material-icons text-lg">delete</span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))
@@ -187,7 +248,7 @@ export default function PengajuanMahasiswa() {
             </table>
 
             <p className="text-xs text-gray-600 mt-3">
-              Menampilkan {totalItems === 0 ? 0 : startIndex + 1}–{totalItems === 0 ? 0 : endIndex} dari {totalItems} pengajuan
+              Menampilkan {totalItems === 0 ? 0 : startIndex + 1} – {totalItems === 0 ? 0 : endIndex} dari {totalItems} pengajuan
             </p>
 
             {/* Pagination */}
@@ -230,10 +291,20 @@ export default function PengajuanMahasiswa() {
 
         {/* Footer */}
         <footer className="bg-[#EEEEEE] py-5 mt-6 shadow text-center text-xs text-gray-800">
-          © 2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
+          2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
         </footer>
       </div>
-      {showModal && <ModalPengajuan onClose={() => setShowModal(false)} />}
+      {showModal && (
+        <ModalPengajuan 
+          onClose={() => {
+            setShowModal(false);
+            setEditingPengajuan(null);
+          }} 
+          initialData={editingPengajuan}
+          isEditMode={!!editingPengajuan}
+          onSave={handleSavePengajuan}
+        />
+      )}
     </div>
   );
 }

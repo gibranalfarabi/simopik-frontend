@@ -45,7 +45,7 @@ export function FormLayakCetak({onClose}) {
             </label>
             <input 
               type="number" 
-              className="w-full border rounded px-3 py-2 text-sm mt-1" 
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan tahun angkatan" 
             />
           </div>
