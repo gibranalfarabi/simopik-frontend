@@ -1,20 +1,30 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 import Link from "next/link";
 import ModalPengajuan from "./components/modal-pengajuan";
+import SidebarMahasiswa from "@/components/layout/mahasiswa/SidebarMahasiswa";
+import HeaderMahasiswa from "@/components/layout/mahasiswa/HeaderMahasiswa";
 
-export default function PengajuanMahasiswa() {
-  const [openProfile, setOpenProfile] = useState(false);
+function PengajuanContent({ user, onLogout }) {
+  // All state and hooks at the top
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const profileRef = useRef(null);
-
-  // State for pengajuan data
   const [pengajuanData, setPengajuanData] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [query, setQuery] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [editingPengajuan, setEditingPengajuan] = useState(null);
+  const router = useRouter();
+
+  // Effect for query changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [query]);
+
+  const toggleSidebar = () => {
+    setSidebarOpen(prev => !prev);
+  };
 
   const statusToColor = {
     Disetujui: "bg-green-500",
@@ -40,17 +50,18 @@ export default function PengajuanMahasiswa() {
   };
 
   // Handle save pengajuan (both add and edit)
-  const handleSavePengajuan = (pengajuanData, id) => {
-    if (id) {
+  const handleSavePengajuan = (data) => {
+    if (editingPengajuan) {
       // Update existing pengajuan
       setPengajuanData(prev => 
         prev.map(item => 
-          item.id === id 
+          item.id === editingPengajuan.id
             ? { 
-                ...pengajuanData,
-                id: id, // Preserve the original ID
+                ...data,
+                id: editingPengajuan.id, // Preserve the original ID
                 status: item.status, // Preserve the original status
-                tanggal: item.tanggal // Preserve the original date
+                tanggal: item.tanggal, // Preserve the original date
+                no: item.no // Preserve the original number
               } 
             : item
         )
@@ -58,9 +69,9 @@ export default function PengajuanMahasiswa() {
     } else {
       // Add new pengajuan
       const newPengajuan = {
-        ...pengajuanData,
+        ...data,
         id: Date.now(),
-        no: pengajuanData.length > 0 ? Math.max(...pengajuanData.map(p => p.no)) + 1 : 1,
+        no: pengajuanData.length > 0 ? Math.max(...pengajuanData.map(p => p.no || 0)) + 1 : 1,
         status: 'Diajukan',
         tanggal: new Date().toISOString().split('T')[0] // Store in YYYY-MM-DD format
       };
@@ -97,16 +108,6 @@ export default function PengajuanMahasiswa() {
     }
   };
 
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (profileRef.current && !profileRef.current.contains(event.target)) {
-        setOpenProfile(false);
-      }
-    }
-    if (openProfile) document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [openProfile]);
-
   // Filter data by search query (case-insensitive) across several columns
   const q = query.trim().toLowerCase();
   const filteredData = q
@@ -129,59 +130,14 @@ export default function PengajuanMahasiswa() {
   const visibleData = filteredData.slice(startIndex, endIndex);
 
   return (
-    <div className="min-h-screen flex bg-[#FAFAFA]">
-      {/* Sidebar */}
-      <aside className={`${sidebarOpen ? "w-64" : "w-20"} bg-[#050C9C] flex flex-col justify-between py-4 px-4 fixed top-0 left-0 bottom-0 z-20`}>
-        <div>
-          <div className={`flex items-center cursor-pointer ${sidebarOpen ? "mb-3" : "mb-6 justify-center"}`}>
-            <img src="/logo.png" alt="Logo" className="h-10 mr-3" />
-            {sidebarOpen && (
-              <div>
-                <span className="block text-white font-bold leading-tight font-poppins text-[12px]">
-                  Sistem Monitoring Skripsi Jurusan Perikanan dan Kelautan
-                </span>
-              </div>
-            )}
-          </div>
-          <hr className="w-full border-t-2 border-white mb-6" />
-          <ul className={`space-y-2 ${sidebarOpen ? "" : "flex flex-col items-center"}`}>
-            <li><Link href="/mahasiswa" className="flex items-center px-4 py-3 rounded-lg text-white hover:bg-[#0026A0]"><span className="material-icons mr-3 text-2xl">dashboard</span>{sidebarOpen && "Dashboard"}</Link></li>
-            <li><Link href="/mahasiswa/pengajuan" className="flex items-center px-4 py-3 rounded-lg text-white bg-[#0026A0] font-semibold"><span className="material-icons mr-3 text-2xl">assignment</span>{sidebarOpen && "Pengajuan"}</Link></li>
-            <li><Link href="/mahasiswa/bimbingan" className="flex items-center px-4 py-3 rounded-lg text-white hover:bg-[#0026A0]"><span className="material-icons mr-3 text-2xl">groups</span>{sidebarOpen && "Bimbingan"}</Link></li>
-            <li><Link href="/mahasiswa/riwayat-bimbingan" className="flex items-center px-4 py-3 rounded-lg text-white hover:bg-[#0026A0]"><span className="material-icons mr-3 text-2xl">menu_book</span>{sidebarOpen && "Riwayat Bimbingan"}</Link></li>
-            <li><Link href="/mahasiswa/jadwal-seminar" className="flex items-center px-4 py-3 rounded-lg text-white hover:bg-[#0026A0]"><span className="material-icons mr-3 text-2xl">event_note</span>{sidebarOpen && "Jadwal Seminar"}</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <Link href="/login" className="flex items-center px-4 py-3 rounded-lg text-white hover:bg-[#0026A0]">
-            <span className="material-icons mr-3 text-2xl">logout</span>
-            {sidebarOpen && "Keluar"}
-          </Link>
-        </div>
-      </aside>
-
-      {/* Main Content */}
-      <div className={`flex-1 ${sidebarOpen ? "ml-64" : "ml-20"} flex flex-col transition-all duration-300`}>
-        {/* Header */}
-        <header className="w-full bg-[#EEEEEE] flex items-center justify-between px-6 py-4.5 shadow">
-          <button className="material-icons text-gray-700 cursor-pointer" onClick={() => setSidebarOpen(!sidebarOpen)}>menu</button>
-          <div className="flex items-center space-x-3 relative min-w-[130px]" ref={profileRef}>
-            <span className="font-medium">Mahasiswa</span>
-            <span className="material-icons cursor-pointer select-none" onClick={() => setOpenProfile(!openProfile)}>account_circle</span>
-            {openProfile && (
-              <div className="absolute right-0 top-10 w-46 bg-white border-gray-200 rounded-xl shadow-lg z-30 py-2">
-                <Link href="/mahasiswa/profil" className="flex items-center gap-3 w-full px-4 py-2 text-gray-700 hover:bg-gray-100 transition"><span className="material-icons text-lg text-gray-400 mr-1">person</span>Profil</Link>
-                <hr className="my-2 border-gray-200" />
-                <Link href="/login" className="flex items-center gap-3 w-full px-5 py-2 text-gray-700 hover:bg-gray-100 transition"><span className="material-icons text-lg text-gray-400">logout</span>Keluar</Link>
-              </div>
-            )}
-          </div>
-        </header>
-
-        {/* Content */}
-        <main className="flex-1 px-8">
-          <h1 className="text-xl font-bold mt-6 font-poppins">Pengajuan Mahasiswa</h1>
+    <div className="min-h-screen bg-[#FAFAFA]">
+      <SidebarMahasiswa isOpen={sidebarOpen} onToggle={toggleSidebar} activeLink="/mahasiswa/pengajuan" />
+      
+      <div className={`flex-1 ${sidebarOpen ? "ml-64" : "ml-20"} flex flex-col transition-all duration-100`}>
+        <HeaderMahasiswa onToggleSidebar={toggleSidebar} />
+        
+        <main className="flex-1 px-8 py-6">
+          <h1 className="text-xl font-semibold text-gray-900">Pengajuan Mahasiswa</h1>
           {/* Action Bar */}
           <div className="flex justify-end mb-3">
             <button 
@@ -312,9 +268,11 @@ export default function PengajuanMahasiswa() {
 
         {/* Footer */}
         <footer className="bg-[#EEEEEE] py-5 mt-6 shadow text-center text-xs text-gray-800">
-          2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
+          Copyright 2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
         </footer>
       </div>
+
+      {/* Modal */}
       {showModal && (
         <ModalPengajuan 
           onClose={() => {
@@ -329,3 +287,33 @@ export default function PengajuanMahasiswa() {
     </div>
   );
 }
+
+function PengajuanMahasiswa() {
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const router = useRouter();
+
+  // Check if user is logged in
+  useEffect(() => {
+    const userData = typeof window !== 'undefined' ? localStorage.getItem('user') : null;
+    if (userData) {
+      setUser(JSON.parse(userData));
+    } else {
+      router.push('/login');
+    }
+    setIsLoading(false);
+  }, [router]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    router.push('/login');
+  };
+
+  if (isLoading || !user) {
+    return <div className="flex justify-center items-center min-h-screen">Memuat...</div>;
+  }
+
+  return <PengajuanContent user={user} onLogout={handleLogout} />;
+}
+
+export default PengajuanMahasiswa;
