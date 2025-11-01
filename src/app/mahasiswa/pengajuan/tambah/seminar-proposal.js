@@ -1,11 +1,93 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export function FormSeminarProposal({onClose}) {
+export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditMode = false }) {
+  const [formData, setFormData] = useState({
+    judul: '',
+    pembimbing1: '',
+    pembimbing2: '',
+    penguji1: '',
+    penguji2: '',
+    tanggal: '',
+    tanggal_seminar: '',
+    waktu: '',
+    ruangan: '',
+    status: 'Diajukan',
+    jenis: 'Seminar Proposal Penelitian (Kolokium)'
+  });
+  
   const [isVerified, setIsVerified] = useState(false);
   const [file, setFile] = useState(null);
-  const [file2, setFile2] = useState(null); //
+  const [file2, setFile2] = useState(null);
+
+  // Fungsi untuk memformat tanggal ke format YYYY-MM-DD
+  const formatDateForInput = (dateString) => {
+    if (!dateString) return '';
+    // Jika sudah dalam format YYYY-MM-DD, langsung kembalikan
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return dateString;
+    
+    // Coba parsing tanggal dari format Indonesia (DD/MM/YYYY)
+    const parts = dateString.split('/');
+    if (parts.length === 3) {
+      const [dd, mm, yyyy] = parts;
+      return `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}`;
+    }
+    
+    // Coba parsing dari objek Date
+    const date = new Date(dateString);
+    if (!isNaN(date.getTime())) {
+      return date.toISOString().split('T')[0];
+    }
+    
+    return ''; // Kembalikan string kosong jika tidak bisa diparsing
+  };
+
+  // Initialize form with initialData when in edit mode
+  useEffect(() => {
+    if (isEditMode && initialData) {
+      // Pastikan semua field yang diperlukan ada di initialData
+      const formData = {
+        judul: initialData.judul || '',
+        pembimbing1: initialData.pembimbing1 || '',
+        pembimbing2: initialData.pembimbing2 || '',
+        penguji1: initialData.penguji1 || '',
+        penguji2: initialData.penguji2 || '',
+        tanggal: formatDateForInput(initialData.tanggal), // Format tanggal untuk input
+        tanggal_seminar: formatDateForInput(initialData.tanggal_seminar),
+        waktu: initialData.waktu || '',
+        ruangan: initialData.ruangan || '',
+        status: initialData.status || 'Diajukan',
+        jenis: initialData.jenis || 'Seminar Proposal Penelitian (Kolokium)'
+      };
+      
+      setFormData(formData);
+      setIsVerified(true);
+    } else if (!isEditMode) {
+      // For new forms, set default values
+      setFormData({
+        judul: '',
+        pembimbing1: '',
+        pembimbing2: '',
+        penguji1: '',
+        penguji2: '',
+        tanggal: '', // Kosongkan tanggal pendaftaran untuk pengajuan baru
+        tanggal_seminar: '',
+        waktu: '',
+        ruangan: '',
+        status: 'Diajukan',
+        jenis: 'Seminar Proposal Penelitian (Kolokium)'
+      });
+    }
+  }, [isEditMode, initialData]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
 
   const handleVerificationChange = (e) => {
     setIsVerified(e.target.checked);
@@ -17,7 +99,7 @@ export function FormSeminarProposal({onClose}) {
     }
   };
 
-  const handleFileChange2 = (e) => { // 
+  const handleFileChange2 = (e) => {
     if (e.target.files && e.target.files[0]) {
       setFile2(e.target.files[0]);
     }
@@ -25,16 +107,33 @@ export function FormSeminarProposal({onClose}) {
 
   const removeFile = () => {
     setFile(null);
-    document.getElementById('file-upload').value = '';
+    const fileInput = document.getElementById('file-upload');
+    if (fileInput) fileInput.value = '';
   };
 
-  const removeFile2 = () => { //
+  const removeFile2 = () => {
     setFile2(null);
-    document.getElementById('file-upload-2').value = '';
+    const fileInput = document.getElementById('file-upload-2');
+    if (fileInput) fileInput.value = '';
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!isVerified) return;
+    
+    const submissionData = {
+      ...formData,
+      file: file || initialData.file,
+      status: isEditMode ? formData.status : 'Diajukan',
+      id: isEditMode ? initialData.id : Date.now()
+    };
+    
+    onSave(submissionData, isEditMode ? initialData.id : null);
+    onClose();
   };
 
   return (
-    <div className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-2 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
@@ -69,7 +168,13 @@ export function FormSeminarProposal({onClose}) {
               <label className="text-sm text-gray-700">Tanggal Pendaftaran <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
+                name="tanggal"
+                value={formData.tanggal || ''}
+                readOnly={isEditMode}
+                onChange={handleInputChange}
+                className={`w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1 ${
+                  isEditMode ? 'bg-gray-100 cursor-not-allowed' : ''
+                }`}
                 required
               />
             </div>
@@ -77,15 +182,24 @@ export function FormSeminarProposal({onClose}) {
               <label className="text-sm text-gray-700">Tanggal Seminar Proposal <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
+                id="tanggal_seminar"
+                name="tanggal_seminar"
+                value={formData.tanggal_seminar || ''}
+                onChange={handleInputChange}
                 className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
+                min={formData.tanggal || new Date().toISOString().split('T')[0]}
                 required
               />
             </div>
             <div className="space-y-1">
               <label className="text-sm text-gray-700">Waktu Pelaksanaan Seminar Proposal <span className="text-red-500">*</span></label>
-              <input 
-                type="time" 
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
+              <input
+                type="time"
+                id="waktu"
+                name="waktu"
+                value={formData.waktu}
+                onChange={handleInputChange}
+                className="w-full px-4 py-2 border border-gray-400 rounded-lg text-sm"
                 required
               />
             </div>
@@ -95,17 +209,47 @@ export function FormSeminarProposal({onClose}) {
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Tempat Pelaksanaan Seminar Proposal: <span className="text-red-500">*</span></label>
             <div className="grid grid-cols-3 gap-4 text-sm mt-3">
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Zoom Meeting</label>
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Ruang Seminar K</label>
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Ruang Seminar M2</label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="ruangan" 
+                  value="Zoom Meeting" 
+                  checked={formData.ruangan === 'Zoom Meeting'}
+                  onChange={handleInputChange}
+                /> Zoom Meeting
+              </label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="ruangan" 
+                  value="Ruang Seminar K" 
+                  checked={formData.ruangan === 'Ruang Seminar K'}
+                  onChange={handleInputChange}
+                /> Ruang Seminar K
+              </label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="ruangan" 
+                  value="Ruang Seminar M2" 
+                  checked={formData.ruangan === 'Ruang Seminar M2'}
+                  onChange={handleInputChange}
+                /> Ruang Seminar M2
+              </label>
             </div>
           </div>
 
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
-            <textarea              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
+            <textarea
+              id="judul"
+              name="judul"
+              value={formData.judul}
+              onChange={handleInputChange}
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               rows={3} 
               placeholder="Masukkan judul skripsi..." 
+              required
             />
           </div>
 
@@ -116,8 +260,13 @@ export function FormSeminarProposal({onClose}) {
             </label>
             <input 
               type="text" 
+              id="pembimbing1"
+              name="pembimbing1"
+              value={formData.pembimbing1}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
@@ -127,8 +276,13 @@ export function FormSeminarProposal({onClose}) {
             </label>
             <input 
               type="text" 
+              id="pembimbing2"
+              name="pembimbing2"
+              value={formData.pembimbing2}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
@@ -138,8 +292,13 @@ export function FormSeminarProposal({onClose}) {
             </label>
             <input 
               type="text" 
+              id="penguji1"
+              name="penguji1"
+              value={formData.penguji1}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
         </div>
@@ -258,24 +417,20 @@ export function FormSeminarProposal({onClose}) {
       {/* Buttons */}
       <div className="flex justify-end gap-3">
         <button 
-        type="button" 
-        onClick={onClose} 
-        className="border border-gray-300 text-gray-700 px-6 py-2 rounded 
-        text-sm hover:bg-gray-100 transition-colors hover:cursor-pointer">
+          type="button" 
+          onClick={onClose}
+          className="border px-4 py-2 rounded text-sm hover:bg-gray-100"
+        >
           Batal
         </button>
         <button 
           type="submit" 
-          className={`px-6 py-2 rounded text-sm transition-colors font-medium ${
-            isVerified 
-              ? 'bg-[#3F87F5] text-white hover:bg-blue-600 cursor-pointer' 
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+          className="bg-[#3F87F5] text-white px-4 py-2 rounded text-sm hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={!isVerified}
         >
-          Submit
+          {isEditMode ? 'Simpan Perubahan' : 'Submit'}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

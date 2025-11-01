@@ -1,10 +1,54 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export function FormLayakCetak({onClose}) {
+export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialData = {} }) {
+  const [formData, setFormData] = useState({
+    angkatan: '',
+    judul: '',
+    pembimbing1: '',
+    pembimbing2: '',
+    tanggal: '',
+    status: 'Diajukan',
+    jenis: 'Layak Cetak Skripsi'
+  });
+  
   const [isVerified, setIsVerified] = useState(false);
   const [file, setFile] = useState(null);
+
+  // Initialize form with initialData when in edit mode
+  useEffect(() => {
+    if (isEditMode && initialData) {
+      setFormData(prev => ({
+        ...prev,
+        ...initialData
+      }));
+      setIsVerified(true);
+    }
+  }, [isEditMode, initialData]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!isVerified) return;
+    
+    const submissionData = {
+      ...formData,
+      file: file || initialData.file,
+      status: isEditMode ? formData.status : 'Diajukan',
+      id: isEditMode ? initialData.id : Date.now()
+    };
+    
+    onSave(submissionData, isEditMode ? initialData.id : null);
+    onClose();
+  };
 
   const handleVerificationChange = (e) => {
     setIsVerified(e.target.checked);
@@ -22,7 +66,7 @@ export function FormLayakCetak({onClose}) {
   };
 
   return (
-    <div className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-1 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
@@ -45,8 +89,12 @@ export function FormLayakCetak({onClose}) {
             </label>
             <input 
               type="number" 
+              name="angkatan"
+              value={formData.angkatan}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan tahun angkatan" 
+              required
             />
           </div>
         </div>
@@ -113,27 +161,25 @@ export function FormLayakCetak({onClose}) {
         </label>
       </div>
 
-      {/* Buttons */}
-      <div className="flex justify-end gap-3">
-        <button 
-        type="button" 
-        onClick={onClose} 
-        className="border border-gray-300 text-gray-700 px-6 py-2 rounded 
-        text-sm hover:bg-gray-100 transition-colors hover:cursor-pointer">
+      {/* Submit Button */}
+      <div className="flex justify-end space-x-3 mt-8">
+        <button
+          type="button"
+          onClick={onClose}
+          className="px-4 py-2 border border-gray-400 rounded text-sm hover:bg-gray-100"
+        >
           Batal
         </button>
-        <button 
-          type="submit" 
-          className={`px-6 py-2 rounded text-sm transition-colors font-medium ${
-            isVerified 
-              ? 'bg-[#3F87F5] text-white hover:bg-blue-600 cursor-pointer' 
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+        <button
+          type="submit"
           disabled={!isVerified}
+          className={`px-4 py-2 rounded text-sm text-white ${
+            isVerified ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-400 cursor-not-allowed'
+          }`}
         >
-          Submit
+          {isEditMode ? 'Simpan Perubahan' : 'Submit'}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

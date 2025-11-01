@@ -23,6 +23,22 @@ export default function PengajuanMahasiswa() {
     Ditolak: "bg-red-500",
   };
 
+  // Format date to YYYY-MM-DD for input type="date"
+  const formatDateForInput = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // Return as is if invalid date
+    return date.toISOString().split('T')[0];
+  };
+
+  // Format date for display
+  const formatDateForDisplay = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // Return as is if invalid date
+    return date.toLocaleDateString('id-ID');
+  };
+
   // Handle save pengajuan (both add and edit)
   const handleSavePengajuan = (pengajuanData, id) => {
     if (id) {
@@ -31,7 +47,6 @@ export default function PengajuanMahasiswa() {
         prev.map(item => 
           item.id === id 
             ? { 
-                ...item,
                 ...pengajuanData,
                 id: id, // Preserve the original ID
                 status: item.status, // Preserve the original status
@@ -47,7 +62,7 @@ export default function PengajuanMahasiswa() {
         id: Date.now(),
         no: pengajuanData.length > 0 ? Math.max(...pengajuanData.map(p => p.no)) + 1 : 1,
         status: 'Diajukan',
-        tanggal: new Date().toLocaleDateString('id-ID')
+        tanggal: new Date().toISOString().split('T')[0] // Store in YYYY-MM-DD format
       };
       
       setPengajuanData(prev => [newPengajuan, ...prev]);
@@ -59,7 +74,12 @@ export default function PengajuanMahasiswa() {
   // Handle edit pengajuan
   const handleEdit = (pengajuan) => {
     // Create a copy of the pengajuan data to avoid reference issues
-    const pengajuanData = { ...pengajuan };
+    const pengajuanData = { 
+      ...pengajuan,
+      // Convert display date back to YYYY-MM-DD format for the input
+      tanggal: formatDateForInput(pengajuan.tanggal)
+    };
+    console.log('Editing pengajuan data:', pengajuanData); // Debug log
     setEditingPengajuan(pengajuanData);
     setShowModal(true);
   };
@@ -202,8 +222,8 @@ export default function PengajuanMahasiswa() {
               </thead>
               <tbody>
                 {visibleData.length > 0 ? (
-                  visibleData.map((item) => (
-                    <tr key={item.no} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
+                  visibleData.map((item, index) => (
+                    <tr key={`${item.id || index}-${item.no}`} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
                       <td className="px-3 py-2 text-center">{item.no}</td>
                       <td className="px-3 py-2">{item.nama}</td>
                       <td className="px-3 py-2">{item.npm}</td>
@@ -216,6 +236,7 @@ export default function PengajuanMahasiswa() {
                       <td className="px-3 py-2">
                         <div className="flex items-center space-x-2">
                           <button 
+                            key={`edit-${item.id || index}`}
                             className="text-blue-500 hover:text-blue-700 cursor-pointer"
                             onClick={(e) => {
                               e.stopPropagation();
@@ -228,7 +249,7 @@ export default function PengajuanMahasiswa() {
                             className="text-red-500 hover:text-red-700 cursor-pointer"
                             onClick={(e) => {
                               e.stopPropagation();
-                              handleDelete(item.no);
+                              handleDelete(item.id);
                             }}
                           >
                             <span className="material-icons text-lg">delete</span>

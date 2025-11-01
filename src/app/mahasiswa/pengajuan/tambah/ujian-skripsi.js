@@ -1,13 +1,91 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export function FormUjianSkripsi({onClose}) {
+export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialData = {} }) {
+  const initialFormData = {
+    judul: '',
+    pembimbing1: '',
+    pembimbing2: '',
+    penguji1: '',
+    penguji2: '',
+    pembahas: '',
+    tanggal: '',
+    tanggal_ujian: '',
+    waktu: '',
+    ruangan: '',
+    kategori: '',
+    status: 'Diajukan',
+    jenis: 'Ujian Skripsi',
+    file: null,
+    file2: null,
+    skor_toefl: ''
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
+  
   const [isVerified, setIsVerified] = useState(false);
   const [file, setFile] = useState(null);
   const [file2, setFile2] = useState(null);
   const [showOtherInput, setShowOtherInput] = useState(false);
   const [otherValue, setOtherValue] = useState('');
+
+  // Initialize form with initialData when in edit mode
+  useEffect(() => {
+    if (isEditMode && initialData) {
+      setFormData({
+        ...initialFormData,
+        ...initialData,
+        // Ensure no undefined values
+        tanggal: initialData.tanggal || '',
+        tanggal_ujian: initialData.tanggal_ujian || '',
+        waktu: initialData.waktu || '',
+        ruangan: initialData.ruangan || '',
+        kategori: initialData.kategori || '',
+        pembahas: initialData.pembahas || '',
+        skor_toefl: initialData.skor_toefl || ''
+      });
+      
+      if (initialData.file) setFile(initialData.file);
+      if (initialData.file2) setFile2(initialData.file2);
+      
+      setIsVerified(true);
+    } else if (!isEditMode) {
+      // Reset form for new submission
+      setFormData(initialFormData);
+      setFile(null);
+      setFile2(null);
+      setShowOtherInput(false);
+      setOtherValue('');
+    }
+  }, [isEditMode, initialData]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!isVerified) return;
+    
+    const submissionData = {
+      ...formData,
+      file: file || (initialData ? initialData.file : null),
+      file2: file2 || (initialData ? initialData.file2 : null),
+      status: isEditMode ? formData.status : 'Diajukan',
+      id: isEditMode ? (initialData ? initialData.id : null) : Date.now(),
+      // Pastikan semua field memiliki nilai default
+      kategori: formData.kategori || '',
+      ruangan: formData.ruangan || ''
+    };
+    
+    onSave(submissionData, isEditMode ? (initialData ? initialData.id : null) : null);
+    onClose();
+  };
 
   const handleVerificationChange = (e) => {
     setIsVerified(e.target.checked);
@@ -42,7 +120,7 @@ export function FormUjianSkripsi({onClose}) {
   };
 
   return (
-    <div className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {/* Syarat & Dokumen */}
       <div className="grid grid-cols-2 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
@@ -83,6 +161,9 @@ export function FormUjianSkripsi({onClose}) {
               <label className="text-sm text-gray-700">Tanggal Pendaftaran <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
+                name="tanggal"
+                value={formData.tanggal}
+                onChange={handleInputChange}
                 className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 required
               />
@@ -91,6 +172,9 @@ export function FormUjianSkripsi({onClose}) {
               <label className="text-sm text-gray-700">Tanggal Ujian Skripsi <span className="text-red-500">*</span></label>
               <input 
                 type="date" 
+                name="tanggal_ujian"
+                value={formData.tanggal_ujian}
+                onChange={handleInputChange}
                 className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 required
               />
@@ -99,6 +183,9 @@ export function FormUjianSkripsi({onClose}) {
               <label className="text-sm text-gray-700">Waktu Pelaksanaan Ujian Skripsi <span className="text-red-500">*</span></label>
               <input 
                 type="time" 
+                name="waktu"
+                value={formData.waktu}
+                onChange={handleInputChange}
                 className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
                 required
               />
@@ -109,18 +196,46 @@ export function FormUjianSkripsi({onClose}) {
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Tempat Pelaksanaan Ujian Skripsi: <span className="text-red-500">*</span></label>
             <div className="grid grid-cols-3 gap-4 text-sm mt-3">
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Zoom Meeting</label>
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Ruang Seminar K</label>
-              <label className="flex items-center gap-2"><input type="radio" name="kategori" /> Ruang Seminar M2</label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="kategori" 
+                  value="Zoom Meeting" 
+                  checked={formData.kategori === 'Zoom Meeting'}
+                  onChange={handleInputChange}
+                /> Zoom Meeting
+              </label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="kategori" 
+                  value="Ruang Seminar K" 
+                  checked={formData.kategori === 'Ruang Seminar K'}
+                  onChange={handleInputChange}
+                /> Ruang Seminar K
+              </label>
+              <label className="flex items-center gap-2">
+                <input 
+                  type="radio" 
+                  name="kategori" 
+                  value="Ruang Seminar M2" 
+                  checked={formData.kategori === 'Ruang Seminar M2'}
+                  onChange={handleInputChange}
+                /> Ruang Seminar M2
+              </label>
             </div>
           </div>
 
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
             <textarea 
+              name="judul"
+              value={formData.judul}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               rows={3} 
               placeholder="Masukkan judul skripsi..." 
+              required
             />
           </div>
 
@@ -131,8 +246,12 @@ export function FormUjianSkripsi({onClose}) {
             </label>
             <input 
               type="text" 
+              name="pembimbing1"
+              value={formData.pembimbing1}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
@@ -142,8 +261,12 @@ export function FormUjianSkripsi({onClose}) {
             </label>
             <input 
               type="text" 
+              name="pembimbing2"
+              value={formData.pembimbing2}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
@@ -153,21 +276,31 @@ export function FormUjianSkripsi({onClose}) {
             </label>
             <input 
               type="text" 
+              name="pembahas"
+              value={formData.pembahas}
+              onChange={handleInputChange}
               className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
               placeholder="Masukkan nama dosen" 
+              required
             />
           </div>
 
             {/*Skor TOEFL*/}
             <div className="space-y-1 -mt-2">
-                <label className="text-sm text-gray-700">
-                    Skor TOEFL <span className="text-red-500">*</span>
-                </label>
-                <input 
-                    type="number" 
-                    className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                    placeholder="Masukkan skor TOEFL" 
-                />
+              <label className="text-sm text-gray-700">
+                Skor TOEFL <span className="text-red-500">*</span>
+              </label>
+              <input 
+                type="number" 
+                name="skor_toefl"
+                value={formData.skor_toefl || ''}
+                onChange={handleInputChange}
+                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
+                placeholder="Masukkan skor TOEFL" 
+                required
+                min="0"
+                max="677"
+              />
             </div>
             
             {/*Publikasi Penelitian*/}
@@ -356,27 +489,25 @@ export function FormUjianSkripsi({onClose}) {
         </label>
       </div>
 
-      {/* Buttons */}
-      <div className="flex justify-end gap-3">
-        <button 
-        type="button" 
-        onClick={onClose} 
-        className="border border-gray-300 text-gray-700 px-6 py-2 rounded 
-        text-sm hover:bg-gray-100 transition-colors hover:cursor-pointer">
+      {/* Submit Button */}
+      <div className="flex justify-end space-x-3 mt-8">
+        <button
+          type="button"
+          onClick={onClose}
+          className="px-4 py-2 border border-gray-400 rounded text-sm hover:bg-gray-100"
+        >
           Batal
         </button>
-        <button 
-          type="submit" 
-          className={`px-6 py-2 rounded text-sm transition-colors font-medium ${
-            isVerified 
-              ? 'bg-[#3F87F5] text-white hover:bg-blue-600 cursor-pointer' 
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+        <button
+          type="submit"
           disabled={!isVerified}
+          className={`px-4 py-2 rounded text-sm text-white ${
+            isVerified ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-400 cursor-not-allowed'
+          }`}
         >
-          Submit
+          {isEditMode ? 'Simpan Perubahan' : 'Submit'}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

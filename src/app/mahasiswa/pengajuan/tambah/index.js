@@ -36,7 +36,7 @@ export default function FormPengajuan({ jenis, onClose, initialData, onSave, isE
   
   const commonProps = {
     onClose,
-    initialData: initialData || {},
+    initialData: isEditMode ? initialData : {},
     onSave,
     isEditMode
   };
