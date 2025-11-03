@@ -86,7 +86,7 @@ export default function Bimbingan() {
   const q = query.trim().toLowerCase();
   const filteredData = q
     ? bimbinganData.filter((item) =>
-        [item.nama, item.dosen, item.peranDosen, item.keterangan, item.file]
+        [item.nama, item.dosen, item.peranDosen, item.keterangan, item.file, item.tanggal]
           .map((v) => String(v).toLowerCase())
           .some((text) => text.includes(q))
       )

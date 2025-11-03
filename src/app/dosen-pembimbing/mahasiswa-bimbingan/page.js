@@ -14,7 +14,7 @@ export default function MahasiswaBimbingan() {
       nama: "Gibran Alfarabi",
       npm: "2015061012",
       prodi: "Teknik Informatika",
-      semester: 8,
+      semester: "Semester 8",
       batch: "Batch 1",
       peranDosen: "Pembimbing 1"
     },
@@ -23,7 +23,7 @@ export default function MahasiswaBimbingan() {
       nama: "Budi Santoso",
       npm: "2015061013",
       prodi: "Sistem Informasi",
-      semester: 8,
+      semester: "Semester 8",
       batch: "Batch 2",
       peranDosen: "Pembimbing 1"
     },
@@ -32,7 +32,7 @@ export default function MahasiswaBimbingan() {
       nama: "Ani Lestari",
       npm: "2019061014",
       prodi: "Teknik Informatika",
-      semester: 6,
+      semester: "Semester 6",
       batch: "Batch 3",
       peranDosen: "Pembimbing 2"
     },
@@ -41,7 +41,7 @@ export default function MahasiswaBimbingan() {
       nama: "Citra Dewi",
       npm: "2019061015",
       prodi: "Sistem Informasi",
-      semester: 6,
+      semester: "Semester 6",
       batch: "Batch 4",
       peranDosen: "Pembimbing 1"
     },
@@ -50,7 +50,7 @@ export default function MahasiswaBimbingan() {
       nama: "Doni Pratama",
       npm: "2020061016",
       prodi: "Teknik Informatika",
-      semester: 4,
+      semester: "Semester 4",
       batch: "Batch 5",
       peranDosen: "Pembimbing 2"
     },
@@ -59,7 +59,7 @@ export default function MahasiswaBimbingan() {
       nama: "Eva Susanti",
       npm: "2020061017",
       prodi: "Sistem Informasi",
-      semester: 4,
+      semester: "Semester 4",
       batch: "Batch 6",
       peranDosen: "Pembimbing 1"
     },
@@ -68,7 +68,7 @@ export default function MahasiswaBimbingan() {
       nama: "Fajar Setiawan",
       npm: "2020061018",
       prodi: "Teknik Informatika",
-      semester: 4,
+      semester: "Semester 4",
       batch: "Batch 1",
       peranDosen: "Pembimbing 2"
     },
@@ -77,7 +77,7 @@ export default function MahasiswaBimbingan() {
       nama: "Gita Wulandari",
       npm: "2021061019",
       prodi: "Sistem Informasi",
-      semester: 2,
+      semester: "Semester 2",
       batch: "Batch 1",
       peranDosen: "Pembimbing 1"
     }
@@ -90,8 +90,11 @@ export default function MahasiswaBimbingan() {
     (item) =>
       item.nama.toLowerCase().includes(query.toLowerCase()) ||
       item.npm.toLowerCase().includes(query.toLowerCase()) ||
-      item.prodi.toLowerCase().includes(query.toLowerCase())
-  );
+      item.prodi.toLowerCase().includes(query.toLowerCase()) ||
+      item.batch.toLowerCase().includes(query.toLowerCase()) ||
+      item.peranDosen.toLowerCase().includes(query.toLowerCase()) ||
+      item.semester.toLowerCase().includes(query.toLowerCase())  
+    );
 
   // Pagination logic
   const totalItems = filteredData.length;
@@ -162,7 +165,7 @@ export default function MahasiswaBimbingan() {
                         <td className="px-4 py-3 font-medium">{item.nama}</td>
                         <td className="px-4 py-3">{item.npm}</td>
                         <td className="px-4 py-3">{item.prodi}</td>
-                        <td className="px-4 py-3">Semester {item.semester}</td>
+                        <td className="px-4 py-3"> {item.semester}</td>
                         <td className="px-4 py-3">{item.batch}</td>
                         <td className="px-4 py-3">{item.peranDosen}</td>
                       </tr>

@@ -82,7 +82,10 @@ export default function RiwayatBimbingan() {
   const filteredData = riwayatData.filter(
     (item) =>
       item.nama.toLowerCase().includes(query.toLowerCase()) ||
-      item.dosen.toLowerCase().includes(query.toLowerCase())
+      item.dosen.toLowerCase().includes(query.toLowerCase()) ||
+      item.peranDosen.toLowerCase().includes(query.toLowerCase()) ||
+      item.keterangan.toLowerCase().includes(query.toLowerCase()) ||
+      item.tanggal.toLowerCase().includes(query.toLowerCase())
   );
 
   // Pagination logic

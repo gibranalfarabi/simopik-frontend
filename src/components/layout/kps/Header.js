@@ -38,7 +38,7 @@ const Header = ({ onToggleSidebar = () => {} }) => {
         {openProfile && (
           <div className="absolute right-0 top-10 w-46 bg-white border border-gray-200 rounded-xl shadow-lg z-30 py-2">
             <a
-              href="/profil"
+              href="/kps/profil"
               className="flex items-center gap-3 w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 transition rounded-none"
             >
               <span className="material-icons text-lg text-gray-400 mr-1">person</span>

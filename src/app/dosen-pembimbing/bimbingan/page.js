@@ -73,8 +73,10 @@ export default function BimbinganDosenPembimbing() {
   const filteredData = useMemo(() => {
     return bimbinganData.filter(item => 
       item.nama.toLowerCase().includes(query.toLowerCase()) ||
+      item.npm.toLowerCase().includes(query.toLowerCase()) ||
       item.prodi.toLowerCase().includes(query.toLowerCase()) ||
-      item.peranDosen.toLowerCase().includes(query.toLowerCase())
+      item.peranDosen.toLowerCase().includes(query.toLowerCase()) ||
+      item.tanggal.toLowerCase().includes(query.toLowerCase())
     );
   }, [bimbinganData, query]);
 
