@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import DetailRiwayatModal from "./components/detail-riwayat";
-import SidebarMahasiswa from "@/components/layout/mahasiswa/SidebarMahasiswa";
-import HeaderMahasiswa from "@/components/layout/mahasiswa/HeaderMahasiswa";
+import SidebarMahasiswa from '@/components/layout/mahasiswa/SidebarMahasiswa';
+import HeaderMahasiswa from '@/components/layout/mahasiswa/HeaderMahasiswa';
 
 export default function RiwayatBimbingan() {
   // State declarations
@@ -117,7 +117,7 @@ export default function RiwayatBimbingan() {
                 <input
                   type="text"
                   placeholder="Cari..."
-                  className="border rounded px-3 py-1.5 text-sm"
+                  className="border border-gray-400 rounded px-3 py-1.5 text-sm"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Pencarian riwayat bimbingan"
@@ -129,7 +129,7 @@ export default function RiwayatBimbingan() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-100 text-left">
+                  <tr className="bg-gray-100 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                     <th className="px-4 py-3">No</th>
                     <th className="px-4 py-3 min-w-[130px]">Nama</th>
                     <th className="px-4 py-3">Tanggal</th>
@@ -185,7 +185,7 @@ export default function RiwayatBimbingan() {
             </div>
 
             <p className="text-xs text-gray-600 mt-3">
-              Menampilkan {totalItems === 0 ? 0 : startIndex + 1} – {totalItems === 0 ? 0 : endIndex} dari {totalItems} riwayat bimbingan
+              Menampilkan {totalItems === 0 ? 0 : startIndex + 1} – {totalItems === 0 ? 0 : endIndex} dari {totalItems} riwayat
             </p>
 
             {/* Pagination */}

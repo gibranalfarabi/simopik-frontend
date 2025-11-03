@@ -73,7 +73,7 @@ export default function DetailRiwayatModal({ isOpen, onClose, riwayat }) {
                     <span className="text-sm">dokumen_bimbingan_1.pdf</span>
                   </div>
                   <button 
-                    className="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center"
+                    className="text-blue-600 hover:text-blue-800 text-sm font-medium flex items-center cursor-pointer"
                     onClick={() => {}}
                   >
                     <span className="material-icons text-base mr-1">download</span>

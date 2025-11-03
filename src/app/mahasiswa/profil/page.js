@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import SidebarMahasiswa from "@/components/layout/mahasiswa/SidebarMahasiswa";
-import HeaderMahasiswa from "@/components/layout/mahasiswa/HeaderMahasiswa";
+import SidebarMahasiswa from '@/components/layout/mahasiswa/SidebarMahasiswa';
+import HeaderMahasiswa from '@/components/layout/mahasiswa/HeaderMahasiswa';
 
 export default function MahasiswaProfil() {
   const [openProfile, setOpenProfile] = useState(false);

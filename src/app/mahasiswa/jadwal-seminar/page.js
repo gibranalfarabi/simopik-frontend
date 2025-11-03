@@ -2,8 +2,8 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import ModalJadwal from "./components/modal-jadwal";
-import SidebarMahasiswa from "@/components/layout/mahasiswa/SidebarMahasiswa";
-import HeaderMahasiswa from "@/components/layout/mahasiswa/HeaderMahasiswa";
+import SidebarMahasiswa from '@/components/layout/mahasiswa/SidebarMahasiswa';
+import HeaderMahasiswa from '@/components/layout/mahasiswa/HeaderMahasiswa';
 
 export default function JadwalSeminar() {
   const [showModal, setShowModal] = useState(false);
@@ -172,8 +172,8 @@ export default function JadwalSeminar() {
             <div className="flex items-center">
               <input
                 type="text"
-                placeholder="Cari jadwal..."
-                className="border border-gray-300 rounded px-3 py-1.5 text-sm w-64"
+                placeholder="Cari..."
+                className="border border-gray-400 rounded px-3 py-1.5 text-sm"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 aria-label="Pencarian jadwal seminar"
@@ -183,7 +183,7 @@ export default function JadwalSeminar() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-100 text-left">
+                  <tr className="bg-gray-100 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                     <th className="px-4 py-3">No</th>
                     <th className="px-4 py-3 w-[130px]">Nama</th>
                     <th className="px-4 py-3 w-[160px]">Pembimbing</th>

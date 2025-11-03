@@ -3,8 +3,8 @@ import { useState, useRef, useEffect } from "react";
 import { useRouter } from 'next/navigation';
 import Link from "next/link";
 import ModalPengajuan from "./components/modal-pengajuan";
-import SidebarMahasiswa from "@/components/layout/mahasiswa/SidebarMahasiswa";
-import HeaderMahasiswa from "@/components/layout/mahasiswa/HeaderMahasiswa";
+import SidebarMahasiswa from '@/components/layout/mahasiswa/SidebarMahasiswa';
+import HeaderMahasiswa from '@/components/layout/mahasiswa/HeaderMahasiswa';
 
 function PengajuanContent({ user, onLogout }) {
   // All state and hooks at the top
@@ -155,7 +155,7 @@ function PengajuanContent({ user, onLogout }) {
                 <input
                   type="text"
                   placeholder="Cari..."
-                  className="border rounded px-3 py-1.5 text-sm"
+                  className="border border-gray-400 rounded px-3 py-1.5 text-sm"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Pencarian pengajuan"
@@ -166,7 +166,7 @@ function PengajuanContent({ user, onLogout }) {
             {/* Tabel Pengajuan */}
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-100 text-left">
+                <tr className="bg-gray-100 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                   <th className="px-3 py-2">No</th>
                   <th className="px-3 py-2">Nama</th>
                   <th className="px-3 py-2">NPM</th>

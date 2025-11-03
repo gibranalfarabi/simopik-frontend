@@ -23,9 +23,9 @@ const SidebarMahasiswa = ({ isOpen, onToggle }) => {
       <div>
         <div
           className={`flex items-center cursor-pointer ${
-            isOpen ? 'mb-3' : 'mb-6 justify-center'
+            isOpen ? 'mb-3' : 'mb-3 justify-center'
           }`}
-          onClick={onToggle}
+          // onClick={onToggle}
         >
           <img src="/logo.png" alt="Logo" className="h-10 mr-3" />
           {isOpen && (

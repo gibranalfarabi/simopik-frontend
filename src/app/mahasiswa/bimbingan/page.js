@@ -2,8 +2,8 @@
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import ModalBimbingan from "./components/modal-bimbingan";
-import SidebarMahasiswa from "@/components/layout/mahasiswa/SidebarMahasiswa";
-import HeaderMahasiswa from "@/components/layout/mahasiswa/HeaderMahasiswa";
+import SidebarMahasiswa from '@/components/layout/mahasiswa/SidebarMahasiswa';
+import HeaderMahasiswa from '@/components/layout/mahasiswa/HeaderMahasiswa';
 
 export default function Bimbingan() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -135,7 +135,7 @@ export default function Bimbingan() {
                 <input
                   type="text"
                   placeholder="Cari..."
-                  className="border rounded px-3 py-1.5 text-sm"
+                  className="border border-gray-400 rounded px-3 py-1.5 text-sm"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Pencarian bimbingan"
@@ -147,13 +147,13 @@ export default function Bimbingan() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-gray-100 text-left">
+                  <tr className="bg-gray-100 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                     <th className="px-4 py-3 w-[40px]">No</th>
                     <th className="px-4 py-3 w-[130px]">Nama</th>
                     <th className="px-4 py-3 w-[100px]">Tanggal</th>
                     <th className="px-4 py-3 w-[190px]">Dosen yang Dituju</th>
-                    <th className="px-4 py-3 w-[130px]">Peran Dosen</th>
-                    <th className="px-4 py-3 w-[230px]">Keterangan</th>
+                    <th className="px-4 py-3 w-[150px]">Peran Dosen</th>
+                    <th className="px-4 py-3 w-[210px]">Keterangan</th>
                     <th className="px-4 py-3 pl-6">Aksi</th>
                   </tr>
                 </thead>
