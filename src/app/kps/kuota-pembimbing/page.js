@@ -128,13 +128,13 @@ export default function KuotaPembimbing() {
                               <div className="flex space-x-2">
                                 <button
                                   onClick={() => handleSave(dosen.id)}
-                                  className="text-green-600 hover:text-green-900"
+                                  className="text-green-600 hover:text-green-900 cursor-pointer"
                                 >
                                   <span className="material-icons">save</span>
                                 </button>
                                 <button
                                   onClick={handleCancel}
-                                  className="text-red-600 hover:text-red-900"
+                                  className="text-red-600 hover:text-red-900 cursor-pointer"
                                 >
                                   <span className="material-icons">close</span>
                                 </button>
@@ -142,7 +142,7 @@ export default function KuotaPembimbing() {
                             ) : (
                               <button
                                 onClick={() => handleEdit(dosen)}
-                                className="text-blue-600 hover:text-blue-900"
+                                className="text-blue-600 hover:text-blue-900 cursor-pointer"
                               >
                                 <span className="material-icons">edit</span>
                               </button>

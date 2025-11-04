@@ -19,40 +19,34 @@ export function FormSeminarHasil({ onClose, initialData = {}, onSave, isEditMode
   };
 
   const [formData, setFormData] = useState(initialFormData);
-  
   const [isVerified, setIsVerified] = useState(false);
   const [file, setFile] = useState(null);
 
   // Fungsi untuk memformat tanggal ke format YYYY-MM-DD
   const formatDateForInput = (dateString) => {
     if (!dateString) return '';
-    // Jika sudah dalam format YYYY-MM-DD, langsung kembalikan
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return dateString;
     
-    // Coba parsing tanggal dari format Indonesia (DD/MM/YYYY)
     const parts = dateString.split('/');
     if (parts.length === 3) {
       const [dd, mm, yyyy] = parts;
       return `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}`;
     }
     
-    // Coba parsing dari objek Date
     const date = new Date(dateString);
     if (!isNaN(date.getTime())) {
       return date.toISOString().split('T')[0];
     }
     
-    return ''; // Kembalikan string kosong jika tidak bisa diparsing
+    return '';
   };
 
   // Initialize form with initialData when in edit mode
   useEffect(() => {
     if (isEditMode && initialData) {
-      // Pastikan semua field yang diperlukan ada di initialData
       const updatedFormData = {
-        ...initialFormData, // Gunakan nilai default terlebih dahulu
-        ...initialData,    // Timpa dengan data dari initialData
-        // Pastikan format tanggal benar
+        ...initialFormData,
+        ...initialData,
         tanggal: formatDateForInput(initialData.tanggal || ''),
         tanggal_seminar: formatDateForInput(initialData.tanggal_seminar || '')
       };
@@ -60,14 +54,12 @@ export function FormSeminarHasil({ onClose, initialData = {}, onSave, isEditMode
       setFormData(updatedFormData);
       setIsVerified(true);
     } else if (!isEditMode) {
-      // For new forms, reset to default values
       setFormData(initialFormData);
     }
   }, [isEditMode, initialData]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    // Pastikan value tidak pernah undefined
     setFormData(prev => ({
       ...prev,
       [name]: value || ''

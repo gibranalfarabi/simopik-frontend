@@ -1,34 +1,22 @@
 "use client";
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import Sidebar from '@/components/layout/ketua-jurusan/Sidebar';
 import Header from '@/components/layout/ketua-jurusan/Header';
-import DetailUsulanModal from '@/components/modals/DetailUsulanModal';
-import AcceptProposalModal from '@/components/modals/AcceptProposalModal';
-import RejectProposalModal from '@/components/modals/RejectProposalModal';
+import DetailLayakCetakModal from '@/components/modals/DetailLayakCetakModal';
+import ValidasiLayakCetakModal from '@/components/modals/ValidasiLayakCetakModal';
 
 export default function VerifikasiLayakCetak() {
   // State declarations
-    const [openProfile, setOpenProfile] = useState(false);
+  const [openProfile, setOpenProfile] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedProposal, setSelectedProposal] = useState(null);
-  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [isAcceptModalOpen, setIsAcceptModalOpen] = useState(false);
-  const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
-  
-  // Sample dosen list - replace with actual API call
-  const [dosenList, setDosenList] = useState([
-    { id: 1, nama: 'Prof. Dr. Anwar Kasim, M.Sc', nidn: '0011123456' },
-    { id: 2, nama: 'Dr. Rina Mulyani, S.Pi, M.Si', nidn: '0022123456' },
-    { id: 3, nama: 'Dr. Fauzi Rahman, S.Pi, M.Si', nidn: '0033123456' },
-    { id: 4, nama: 'Dr. Yuli Andriani, S.Pi, M.Si', nidn: '0044123456' },
-    { id: 5, nama: 'Dr. Ir. Agus Sudaryanto, M.Si', nidn: '0055123456' },
-    { id: 6, nama: 'Dr. Maya Sari, S.TP, M.Si', nidn: '0066123456' },
-  ]);
+  const [isLayakCetakModalOpen, setIsLayakCetakModalOpen] = useState(false);
+  const [isValidasiModalOpen, setIsValidasiModalOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   // Sample data - replace with actual API call
   const [proposalData, setProposalData] = useState([
@@ -37,83 +25,41 @@ export default function VerifikasiLayakCetak() {
       nama: "Ridho Ahmad",
       npm: "2115061032",
       programStudi: "Ilmu Kelautan",
+      tahunAngkatan: "2021",
       judul: "Analisis Kualitas Air Laut di Pesisir Padang Menggunakan Metode Spektrofotometri",
-      tanggal: "04/11/2025",
       status: "Menunggu Verifikasi",
-      ipk: "3.75",
-      sks: "120",
-      dosenKonsultasi: "Dr. Budi Santoso, S.Pi, M.Si",
-      instansi: "-",
-      pembimbing1: "Prof. Dr. Anwar Kasim, M.Sc",
-      pembimbing2: "Dr. Rina Mulyani, S.Pi, M.Si"
     },
     {
       id: 2,
       nama: "Siti Dewi",
       npm: "2115061033",
       programStudi: "Budidaya Perairan",
+      tahunAngkatan: "2021",
       judul: "Pengaruh Pemberian Pakan Alami Terhadap Pertumbuhan Ikan Nila",
-      tanggal: "05/11/2025",
       status: "Menunggu Verifikasi",
-      ipk: "3.50",
-      sks: "118",
-      dosenKonsultasi: "Dr. Ani Lestari, S.Pi, M.Si",
-      instansi: "-",
-      pembimbing1: "Dr. Fauzi Rahman, S.Pi, M.Si",
-      pembimbing2: "Dr. Yuli Andriani, S.Pi, M.Si"
     },
     {
       id: 3,
       nama: "Budi Santoso",
       npm: "2115061034",
       programStudi: "Teknologi Hasil Perikanan",
+      tahunAngkatan: "2021",
       judul: "Pemanfaatan Limbah Ikan Sebagai Bahan Baku Pembuatan Kerupuk",
-      tanggal: "06/11/2025",
       status: "Menunggu Verifikasi",
-      ipk: "3.25",
-      sks: "115",
-      dosenKonsultasi: "Dr. Eko Prasetyo, S.TP, M.Si",
-      instansi: "PT. Sumber Laut Sejahtera",
-      pembimbing1: "Dr. Ir. Agus Sudaryanto, M.Si",
-      pembimbing2: "Dr. Maya Sari, S.TP, M.Si"
     },
     {
       id: 4,
       nama: "Siti Rahayu",
       npm: "2115061035",
       programStudi: "Ilmu Kelautan",
+      tahunAngkatan: "2021",
       judul: "Pemetaan Sebaran Terumbu Karang di Kepulauan Mentawai",
-      tanggal: "07/11/2025",
       status: "Menunggu Verifikasi",
-      ipk: "3.60",
-      sks: "122",
-      dosenKonsultasi: "Dr. Rudi Setiawan, S.Pi, M.Si",
-      instansi: "-",
-      pembimbing1: "Dr. Ir. Bambang Susanto, M.Si",
-      pembimbing2: "Dr. Siti Aminah, S.Pi, M.Si"
-    },
-    {
-      id: 5,
-      nama: "Rudi Hermawan",
-      npm: "2115061036",
-      programStudi: "Budidaya Perairan",
-      judul: "Analisis Kualitas Air Tambak Udang Vaname dengan Sistem Intensif",
-      tanggal: "08/11/2025",
-      status: "Menunggu Verifikasi",
-      ipk: "3.80",
-      sks: "125",
-      dosenKonsultasi: "Dr. Ahmad Yani, S.Pi, M.Si",
-      instansi: "-",
-      pembimbing1: "Dr. Ir. Joko Santoso, M.Si",
-      pembimbing2: "Dr. Ratna Sari, S.Pi, M.Si"
     }
   ]);
 
   const itemsPerPage = 5;
 
-  const toggleSidebar = () => {
-    setSidebarOpen(prev => !prev);
-  };
 
   // Authentication check
   useEffect(() => {
@@ -136,7 +82,7 @@ export default function VerifikasiLayakCetak() {
       item.nama.toLowerCase().includes(query.toLowerCase()) ||
       item.judul.toLowerCase().includes(query.toLowerCase()) ||
       item.programStudi.toLowerCase().includes(query.toLowerCase()) ||
-      item.tanggal.toLowerCase().includes(query.toLowerCase())
+      item.tahunAngkatan.toLowerCase().includes(query.toLowerCase())
   );
 
   // Pagination logic
@@ -167,64 +113,135 @@ export default function VerifikasiLayakCetak() {
       )
     );
     // Close the modal
-    setIsRejectModalOpen(false);
+    setIsLayakCetakModalOpen(false);
     setSelectedProposal(null);
   };
 
   // Handle view details
   const handleDetailClick = (proposal) => {
     setSelectedProposal(proposal);
-    setIsDetailModalOpen(true);
+    setIsLayakCetakModalOpen(true);
   };
 
   // Handle accept button click
   const handleAcceptClick = (proposal) => {
     setSelectedProposal(proposal);
-    setIsAcceptModalOpen(true);
+    setIsLayakCetakModalOpen(true);
   };
 
   // Handle reject button click
   const handleRejectClick = (proposal) => {
     setSelectedProposal(proposal);
-    setIsRejectModalOpen(true);
+    setIsLayakCetakModalOpen(true);
   };
 
   const handleCloseDetailModal = () => {
-    setIsDetailModalOpen(false);
+    setIsLayakCetakModalOpen(false);
     setSelectedProposal(null);
   };
 
-  const handleCloseAcceptModal = () => {
-    setIsAcceptModalOpen(false);
+  const handleSubmitLayakCetak = async (id, formData) => {
+    try {
+      // Here you would typically make an API call to submit the layak cetak data
+      console.log('Submitting layak cetak for proposal:', id, formData);
+      
+      // Update the local state for demonstration
+      setProposalData(prev => 
+        prev.map(item => 
+          item.id === id 
+            ? { 
+                ...item, 
+                status: 'Layak Cetak',
+                keterangan: formData.get('keterangan'),
+                updatedAt: new Date().toISOString()
+              } 
+            : item
+        )
+      );
+      
+      // Show success message
+      alert('Status layak cetak berhasil disimpan');
+    } catch (error) {
+      console.error('Error submitting layak cetak:', error);
+      alert('Terjadi kesalahan saat menyimpan data');
+    }
   };
 
-  const handleAcceptProposal = (formData) => {
-    // Here you would typically make an API call to update the proposal status
-    console.log('Accepting proposal:', selectedProposal.id, 'with data:', formData);
-    
-    // Update the local state for demonstration
-    setProposalData(prev => 
-      prev.map(item => 
-        item.id === selectedProposal.id 
-          ? { 
-              ...item, 
-              status: 'Diterima',
-              dosenPembimbing1: formData.dosenPembimbing1,
-              dosenPembimbing2: formData.dosenPembimbing2,
-              dosenPembahas: formData.dosenPembahas,
-              keterangan: formData.keterangan,
-              tanggalVerifikasi: formData.tanggalVerifikasi
-            } 
-          : item
-      )
-    );
-    
-    // Close the modal
-    setIsAcceptModalOpen(false);
+  const handleLayakCetakClick = (proposal) => {
+    setSelectedProposal(proposal);
+    setIsLayakCetakModalOpen(true);
+  };
+
+  const handleValidasiClick = (proposal) => {
+    setSelectedProposal(proposal);
+    setIsValidasiModalOpen(true);
+  };
+
+  const handleCloseValidasiModal = () => {
+    setIsValidasiModalOpen(false);
     setSelectedProposal(null);
-    
-    // Show success message
-    alert('Layak Cetak berhasil disetujui');
+  };
+
+  const handleApproveLayakCetak = async (id, formData) => {
+    try {
+      setIsSubmitting(true);
+      // Here you would typically make an API call to approve
+      console.log('Approving layak cetak:', id, formData);
+      
+      // Update the local state for demonstration
+      setProposalData(prev => 
+        prev.map(item => 
+          item.id === id 
+            ? { 
+                ...item, 
+                status: 'Layak Cetak',
+                keterangan: formData.get('keterangan'),
+                updatedAt: new Date().toISOString()
+              } 
+            : item
+        )
+      );
+      
+      // Show success message
+      alert('Status layak cetak berhasil disetujui');
+    } catch (error) {
+      console.error('Error approving layak cetak:', error);
+      alert('Terjadi kesalahan saat menyetujui layak cetak');
+    } finally {
+      setIsSubmitting(false);
+      setIsValidasiModalOpen(false);
+    }
+  };
+
+  const handleRejectLayakCetak = async (id, formData) => {
+    try {
+      setIsSubmitting(true);
+      // Here you would typically make an API call to reject
+      console.log('Rejecting layak cetak:', id, formData);
+      
+      // Update the local state for demonstration
+      setProposalData(prev => 
+        prev.map(item => 
+          item.id === id 
+            ? { 
+                ...item, 
+                status: 'Ditolak',
+                keterangan: formData.get('keterangan'),
+                updatedAt: new Date().toISOString()
+              } 
+            : item
+        )
+      );
+      
+      // Show success message
+      alert('Status layak cetak berhasil ditolak');
+    } catch (error) {
+      console.error('Error rejecting layak cetak:', error);
+      alert('Terjadi kesalahan saat menolak layak cetak');
+    } finally {
+      setIsSubmitting(false);
+      setIsValidasiModalOpen(false);
+    }
   };
 
   return (
@@ -251,12 +268,12 @@ export default function VerifikasiLayakCetak() {
                   className="border border-gray-400 rounded px-3 py-1.5 text-sm"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Pencarian usulan judul"
+                  aria-label="Pencarian layak cetak"
                 />
               </div>
             </div>
 
-            {/* Tabel Usulan Judul */}
+            {/* Tabel Layak Cetak */}
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
@@ -265,7 +282,6 @@ export default function VerifikasiLayakCetak() {
                     <th className="px-4 py-3 min-w-[150px]">Nama</th>
                     <th className="px-4 py-3">NPM</th>
                     <th className="px-4 py-3 min-w-[150px]">Program studi</th>
-                    <th className="px-4 py-3">Tanggal</th>
                     <th className="px-4 py-3 min-w-[220px]">Judul Penelitian</th>
                     <th className="px-4 py-3 text-center">Aksi</th>
                   </tr>
@@ -278,35 +294,25 @@ export default function VerifikasiLayakCetak() {
                         <td className="px-4 py-3">{item.nama}</td>
                         <td className="px-4 py-3">{item.npm}</td>
                         <td className="px-4 py-3">{item.programStudi}</td>
-                        <td className="px-4 py-3">{item.tanggal}</td>
                         <td className="px-4 py-3">{item.judul}</td>
                         <td className="px-4 py-3">
                           <div className="flex items-center space-x-2">
                             <button
-                              className="text-blue-500 hover:text-blue-700 cursor-pointer"
+                              className="text-blue-500 hover:text-blue-700 cursor-pointer mr-2"
                               onClick={() => handleDetailClick(item)}
-                              aria-label={`Lihat detail usulan ${item.id}`}
+                              aria-label={`Lihat detail layak cetak ${item.id}`}
+                              title="Lihat Detail"
                             >
                               <span className="material-icons text-base">visibility</span>
                             </button>
-                            {item.status === 'Menunggu Verifikasi' && (
-                              <>
-                                <button
-                                  className="text-green-500 hover:text-green-700 cursor-pointer"
-                                  onClick={() => handleAcceptClick(item)}
-                                  aria-label={`Terima usulan ${item.id}`}
-                                >
-                                  <span className="material-icons text-base">check_circle</span>
-                                </button>
-                                <button
-                                  className="text-red-500 hover:text-red-700 cursor-pointer"
-                                  onClick={() => handleRejectClick(item)}
-                                  aria-label={`Tolak usulan ${item.id}`}
-                                >
-                                  <span className="material-icons text-base">cancel</span>
-                                </button>
-                              </>
-                            )}
+                            <button
+                              className="text-blue-500 hover:text-blue-700 cursor-pointer"
+                              onClick={() => handleValidasiClick(item)}
+                              aria-label={`Validasi layak cetak ${item.id}`}
+                              title="Validasi"
+                            >
+                              <span className="material-icons text-base">edit</span>
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -314,7 +320,7 @@ export default function VerifikasiLayakCetak() {
                   ) : (
                     <tr>
                       <td colSpan="8" className="px-4 py-6 text-center text-gray-500">
-                        Tidak ada data usulan judul
+                        Tidak ada data
                       </td>
                     </tr>
                   )}
@@ -323,7 +329,7 @@ export default function VerifikasiLayakCetak() {
             </div>
 
             <p className="text-xs text-gray-600 mt-3">
-              Menampilkan {totalItems === 0 ? 0 : startIndex + 1} – {totalItems === 0 ? 0 : endIndex} dari {totalItems} usulan
+              Menampilkan {totalItems === 0 ? 0 : startIndex + 1} – {totalItems === 0 ? 0 : endIndex} dari {totalItems} data
             </p>
 
             {/* Pagination */}
@@ -363,44 +369,30 @@ export default function VerifikasiLayakCetak() {
             </div>
           </div>
         </main>
-        {/* Footer */}
-        <footer className="bg-[#EEEEEE] py-5 mt-6 shadow text-center text-xs text-gray-800">
-          Copyright  2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
-        </footer>
-      </div>
 
-      {isDetailModalOpen && selectedProposal && (
-        <DetailUsulanModal 
-          isOpen={isDetailModalOpen} 
-          onClose={handleCloseDetailModal} 
-          proposal={selectedProposal} 
-        />
-      )}
-      
-      {isAcceptModalOpen && selectedProposal && (
-        <AcceptProposalModal
-          isOpen={isAcceptModalOpen}
-          onClose={() => {
-            setIsAcceptModalOpen(false);
-            setSelectedProposal(null);
-          }}
-          proposal={selectedProposal}
-          onSubmit={handleAcceptProposal}
-          dosenList={dosenList}
-        />
-      )}
-
-      {isRejectModalOpen && selectedProposal && (
-        <RejectProposalModal
-          isOpen={isRejectModalOpen}
-          onClose={() => {
-            setIsRejectModalOpen(false);
-            setSelectedProposal(null);
-          }}
-          proposal={selectedProposal}
-          onSubmit={(data) => handleReject(selectedProposal.id, data)}
-        />
-      )}
+      {/* Footer */}
+      <footer className="bg-[#EEEEEE] py-5 mt-6 shadow text-center text-xs text-gray-800">
+        Copyright  2025 - Jurusan Perikanan dan Ilmu Kelautan <br /> Universitas Lampung
+      </footer>
     </div>
-  );
+
+    {selectedProposal && (
+      <>
+        <DetailLayakCetakModal
+          isOpen={isLayakCetakModalOpen}
+          onClose={handleCloseDetailModal}
+          proposal={selectedProposal}
+        />
+        <ValidasiLayakCetakModal
+          isOpen={isValidasiModalOpen}
+          onClose={handleCloseValidasiModal}
+          proposal={selectedProposal}
+          onApprove={handleApproveLayakCetak}
+          onReject={handleRejectLayakCetak}
+          isSubmitting={isSubmitting}
+        />
+      </>
+    )}
+  </div>
+);
 }

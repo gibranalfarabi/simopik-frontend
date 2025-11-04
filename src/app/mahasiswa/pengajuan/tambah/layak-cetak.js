@@ -97,6 +97,19 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
               required
             />
           </div>
+
+          <div className="space-y-1">
+            <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
+            <textarea 
+              id="judul"
+              name="judul"
+              value={formData.judul}
+              onChange={handleInputChange}
+              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
+              rows={3} 
+              placeholder="Masukkan judul skripsi..." 
+            />
+          </div>
         </div>
       </div>
 
@@ -131,7 +144,7 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
                     e.stopPropagation();
                     removeFile();
                   }}
-                  className="text-red-500 hover:text-red-700"
+                  className="text-red-500 hover:text-red-700 cursor-pointer"
                 >
                   <span className="material-icons">delete</span>
                 </button>
@@ -166,18 +179,18 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 border border-gray-400 rounded text-sm hover:bg-gray-100"
+          className="px-4 py-2 border border-gray-400 rounded text-sm hover:bg-gray-100 cursor-pointer"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={!isVerified}
-          className={`px-4 py-2 rounded text-sm text-white ${
+          className={`px-4 py-2 rounded text-sm text-white cursor-pointer ${
             isVerified ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-400 cursor-not-allowed'
           }`}
         >
-          {isEditMode ? 'Simpan Perubahan' : 'Submit'}
+          {isEditMode ? 'Simpan' : 'Submit'}
         </button>
       </div>
     </form>

@@ -10,6 +10,7 @@ export default function MahasiswaProfil() {
   const fileInputRef = useRef(null);
 
   // Form state
+  const [isEditing, setIsEditing] = useState(false);
   const [namaLengkap, setNamaLengkap] = useState("Gibran Alfarabi");
   const [prodi, setProdi] = useState("Budidaya Perairan");
   const [npm, setNpm] = useState("2115061034");
@@ -49,17 +50,20 @@ export default function MahasiswaProfil() {
   };
 
   const handleSave = () => {
-    const data = {
-      namaLengkap,
-      prodi,
-      npm,
-      semester,
-      email,
-      judulPenelitian,
-      avatarUrl,
-    };
-    console.log("Simpan profil:", data);
-    alert("Perubahan disimpan.");
+    if (isEditing) {
+      const data = {
+        namaLengkap,
+        prodi,
+        npm,
+        semester,
+        email,
+        judulPenelitian,
+        avatarUrl,
+      };
+      console.log("Simpan profil:", data);
+      alert("Perubahan disimpan.");
+    }
+    setIsEditing(!isEditing);
   };
 
   const toggleSidebar = () => {
@@ -86,11 +90,11 @@ export default function MahasiswaProfil() {
           <h1 className="text-2xl font-bold mt-6 mb-6 font-poppins">Profil Pengguna</h1>
 
           {/* Card Profil */}
-          <div className="bg-white rounded-lg shadow border p-8 mb-10">
+          <div className="bg-white rounded-lg shadow-lg p-8 mb-10">
             <div className="grid grid-cols-12 gap-4">
               {/* Avatar */}
               <div className="col-span-12 md:col-span-2 flex justify-center md:justify-start">
-                <div className="relative w-28 h-28 rounded-full bg-gray-100 overflow-hidden border">
+                <div className="relative w-28 h-28 rounded-full bg-gray-100 overflow-hidden border border-gray-400">
                   <img src={avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                   <input
                     type="file"
@@ -99,14 +103,16 @@ export default function MahasiswaProfil() {
                     onChange={handleAvatarChange}
                     className="hidden"
                   />
-                  <button
-                    type="button"
-                    onClick={triggerAvatarSelect}
-                    className="absolute bottom-1 right-1 bg-white/90 hover:bg-white text-gray-700 border rounded-full p-1 shadow"
-                    title="Ubah avatar"
-                  >
-                    <span className="material-icons text-sm">edit</span>
-                  </button>
+                  {isEditing && (
+                    <button
+                      type="button"
+                      onClick={triggerAvatarSelect}
+                      className="absolute bottom-1 right-1 bg-white/90 hover:bg-white text-gray-700 border rounded-full p-1 shadow cursor-pointer"
+                      title="Ubah avatar"
+                    >
+                      <span className="material-icons text-sm">edit</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -114,27 +120,26 @@ export default function MahasiswaProfil() {
               <div className="col-span-12 md:col-span-10 space-y-4">
                 {/* Nama Lengkap */}
                 <div>
-                  <label className="block text-sm mb-1">Nama Lengkap</label>
+                  <label className="block text-sm mb-1 text-gray-700">Nama Lengkap</label>
                   <div className="relative">
                     <input
                       type="text"
                       value={namaLengkap}
                       onChange={(e) => setNamaLengkap(e.target.value)}
-                      className="w-full border rounded px-3 py-2 text-sm"
+                      disabled={!isEditing}
+                      className={`w-full border border-gray-400 rounded px-3 py-2 text-sm ${isEditing ? 'bg-white' : 'bg-gray-100'}`}
                     />
-                    <span className="material-icons absolute right-3 top-2.5 text-gray-400 cursor-pointer">
-                      edit
-                    </span>
                   </div>
                 </div>
 
                 {/* Program Studi */}
                 <div>
-                  <label className="block text-sm mb-1">Program Studi</label>
+                  <label className="block text-sm mb-1 text-gray-700">Program Studi</label>
                   <select
                     value={prodi}
                     onChange={(e) => setProdi(e.target.value)}
-                    className="w-full border rounded px-3 py-2 text-sm bg-white"
+                    disabled={!isEditing}
+                    className={`w-full border border-gray-400 rounded px-3 py-2 text-sm ${isEditing ? 'bg-white' : 'bg-gray-100'}`}
                   >
                     <option>Budidaya Perairan</option>
                     <option>Ilmu Kelautan</option>
@@ -145,45 +150,40 @@ export default function MahasiswaProfil() {
                 {/* NPM + Semester */}
                 <div className="grid grid-cols-12 gap-4">
                   <div className="col-span-12 md:col-span-6">
-                    <label className="block text-sm mb-1">NPM</label>
+                    <label className="block text-sm mb-1 text-gray-700">NPM</label>
                     <div className="relative">
                       <input
                         type="text"
                         value={npm}
                         onChange={(e) => setNpm(e.target.value)}
-                        className="w-full border rounded px-3 py-2 text-sm"
+                        disabled={!isEditing}
+                        className={`w-full border border-gray-400 rounded px-3 py-2 text-sm ${isEditing ? 'bg-white' : 'bg-gray-100'}`}
                       />
-                      <span className="material-icons absolute right-3 top-2.5 text-gray-400 cursor-pointer">
-                        edit
-                      </span>
                     </div>
                   </div>
                   <div className="col-span-12 md:col-span-6">
-                    <label className="block text-sm mb-1">Semester</label>
+                    <label className="block text-sm mb-1 text-gray-700">Semester</label>
                     <div className="relative">
                       <input
                         type="number"
                         min="1"
                         value={semester}
                         onChange={(e) => setSemester(e.target.value)}
-                        readOnly
-                        className="w-full border rounded px-3 py-2 text-sm bg-gray-50"
+                        disabled={!isEditing}
+                        className={`w-full border border-gray-400 rounded px-3 py-2 text-sm ${isEditing ? 'bg-white' : 'bg-gray-100'}`}
                       />
-                      {/* <span className="material-icons absolute right-3 top-2.5 text-gray-400 cursor-pointer">
-                        edit
-                      </span> */}
                     </div>
                   </div>
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-sm mb-1">Email</label>
+                  <label className="block text-sm mb-1 text-gray-700">Email</label>
                   <input
                     type="email"
                     value={email}
                     readOnly
-                    className="w-full border rounded px-3 py-2 text-sm bg-gray-50"
+                    className="w-full border border-gray-400 rounded px-3 py-2 text-sm bg-gray-100"
                   />
                 </div>
 
@@ -191,26 +191,24 @@ export default function MahasiswaProfil() {
 
                 {/* Judul Penelitian */}
                 <div>
-                  <label className="block text-sm mb-1">Judul Penelitian</label>
+                  <label className="block text-sm mb-1 text-gray-700">Judul Penelitian</label>
                   <div className="relative">
                     <textarea
                       rows={3}
                       value={judulPenelitian}
                       onChange={(e) => setJudulPenelitian(e.target.value)}
-                      className="w-full border rounded px-3 py-2 text-sm resize-y"
+                      disabled={!isEditing}
+                      className={`w-full border border-gray-400 rounded px-3 py-2 text-sm ${isEditing ? 'bg-white' : 'bg-gray-100'}`}
                     />
-                    <span className="material-icons absolute right-3 top-2.5 text-gray-400 cursor-pointer">
-                      edit
-                    </span>
                   </div>
                 </div>
                 <div className="flex justify-end pt-2">
                   <button
                     type="button"
                     onClick={handleSave}
-                    className="px-4 py-2 bg-[#0026A0] text-white rounded hover:bg-[#001a73] transition"
+                    className={`px-4 py-2 rounded transition cursor-pointer ${isEditing ? 'bg-green-500 hover:bg-green-600' : 'bg-[#3F87F5] hover:bg-blue-600'} text-white`}
                   >
-                    Simpan
+                    {isEditing ? 'Simpan' : 'Edit Profil'}
                   </button>
                 </div>
               </div>
