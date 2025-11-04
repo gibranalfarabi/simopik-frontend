@@ -115,7 +115,7 @@ export default function ProgresMahasiswaContent() {
     <div className="px-8 bg-[#FAFAFA]">
       {/* Filter Section */}
       <h1 className="text-xl font-bold mt-6 font-poppins">Progres Skripsi Mahasiswa</h1>
-      <div className={`flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 mb-4 ml-190`}>
+      <div className={`flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 mb-4 ml-185`}>
         <label htmlFor="tahunAjaran" className="text-sm font-medium text-gray-700 whitespace-nowrap">
           Periode:
         </label>
