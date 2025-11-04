@@ -50,7 +50,7 @@ export default function MahasiswaBimbingan() {
       nama: "Doni Pratama",
       npm: "2020061016",
       prodi: "Teknik Informatika",
-      semester: "Semester 4",
+      semester: "Semester 6",
       batch: "Batch 5",
       peranDosen: "Pembimbing 2"
     },
@@ -59,7 +59,7 @@ export default function MahasiswaBimbingan() {
       nama: "Eva Susanti",
       npm: "2020061017",
       prodi: "Sistem Informasi",
-      semester: "Semester 4",
+      semester: "Semester 8",
       batch: "Batch 6",
       peranDosen: "Pembimbing 1"
     },
@@ -68,7 +68,7 @@ export default function MahasiswaBimbingan() {
       nama: "Fajar Setiawan",
       npm: "2020061018",
       prodi: "Teknik Informatika",
-      semester: "Semester 4",
+      semester: "Semester 6",
       batch: "Batch 1",
       peranDosen: "Pembimbing 2"
     },
@@ -80,10 +80,46 @@ export default function MahasiswaBimbingan() {
       semester: "Semester 2",
       batch: "Batch 1",
       peranDosen: "Pembimbing 1"
+    },
+    {
+      id: 9,
+      nama: "Cahya Putri",
+      npm: "2020061016",
+      prodi: "Teknik Informatika",
+      semester: "Semester 8",
+      batch: "Batch 5",
+      peranDosen: "Pembimbing 2"
+    },
+    {
+      id: 10,
+      nama: "Eva",
+      npm: "2020061016",
+      prodi: "Teknik Informatika",
+      semester: "Semester 8",
+      batch: "Batch 5",
+      peranDosen: "Pembimbing 2"
+    },
+    {
+      id: 11,
+      nama: "Fajar Setiawan",
+      npm: "2020061016",
+      prodi: "Teknik Informatika",
+      semester: "Semester 6",
+      batch: "Batch 5",
+      peranDosen: "Pembimbing 2"
+    },
+    {
+      id: 12,
+      nama: "Gita Wulandari",
+      npm: "2020061016",
+      prodi: "Teknik Informatika",
+      semester: "Semester 6",
+      batch: "Batch 5",
+      peranDosen: "Pembimbing 2"
     }
   ]);
 
-  const itemsPerPage = 5;
+  const itemsPerPage = 10;
 
   // Filter data based on search query
   const filteredData = mahasiswaData.filter(
