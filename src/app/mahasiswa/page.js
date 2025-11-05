@@ -43,12 +43,45 @@ export default function DashboardMahasiswa() {
     },
   ];
 
+  // Function to fetch latest profile data
+  const fetchProfile = async () => {
+    try {
+      const response = await fetch('https://api.simopik.biz.id/api/mahasiswa/profile/5', {
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (data) {
+        setUser(data);
+        // Update localStorage with fresh data
+        localStorage.setItem('user', JSON.stringify(data));
+      }
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+      // Fallback to localStorage if API fails
+      const userData = typeof window !== 'undefined' ? localStorage.getItem('user') : null;
+      if (userData) {
+        setUser(JSON.parse(userData));
+      }
+    }
+  };
+
   // Single useEffect for all side effects
   useEffect(() => {
     // Check if user is logged in
     const userData = typeof window !== 'undefined' ? localStorage.getItem('user') : null;
     if (userData) {
       setUser(JSON.parse(userData));
+      // Fetch fresh data
+      fetchProfile();
     } else {
       router.push('/login');
     }
@@ -85,10 +118,10 @@ export default function DashboardMahasiswa() {
                   {user.name || 'Nama Mahasiswa'}
                 </div>
                 <div className="text-sm text-gray-700 mb-1">
-                  NPM. {user.npm || 'NPM Mahasiswa'} (Aktif)
+                  NPM. {user.npm || 'NPM Mahasiswa'}
                 </div>
                 <div className="text-sm text-gray-700 mb-1">
-                  {user.program_studi || 'Program Studi'}
+                  {(user.prodi && user.prodi.nama) || user.nama_prodi || 'Program Studi'}
                 </div>
                 <div className="text-sm text-gray-700 mb-1">
                   Semester {user.semester || '0'}
@@ -98,17 +131,17 @@ export default function DashboardMahasiswa() {
                 <div className="flex">
                   <span className="font-semibold min-w-[100px]">Pembimbing 1 </span>
                   <span className="text-center min-w-[20px]">:</span>
-                  <span className="text-gray-700">Wahyu Eko Sulistiono, S.T., M.Sc.</span>
+                  <span className="text-gray-700"></span>
                 </div>
                 <div className="flex">
                   <span className="font-semibold min-w-[100px]">Pembimbing 2 </span>
                   <span className="text-center min-w-[20px]">:</span>
-                  <span className="text-gray-700">Ir. Titin Yulianti, S.T., M.Eng.</span>
+                  <span className="text-gray-700"></span>
                 </div>
                 <div className="flex">
                   <span className="font-semibold min-w-[100px]">Penguji </span>
                   <span className="text-center min-w-[20px]">:</span>
-                  <span className="text-gray-700">Mona Arif Muda, S.T., M.T.</span>
+                  <span className="text-gray-700"></span>
                 </div>
               </div>
             </div>
