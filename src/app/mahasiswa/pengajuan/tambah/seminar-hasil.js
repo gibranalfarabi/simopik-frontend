@@ -11,9 +11,6 @@ export function FormSeminarHasil({ onClose, initialData = {}, onSave, isEditMode
     penguji2: '',
     pembahas: '',
     tanggal: '',
-    tanggal_seminar: '',
-    waktu: '',
-    ruangan: '',
     status: 'Diajukan',
     jenis: 'Seminar Hasil Penelitian'
   };
@@ -47,8 +44,7 @@ export function FormSeminarHasil({ onClose, initialData = {}, onSave, isEditMode
       const updatedFormData = {
         ...initialFormData,
         ...initialData,
-        tanggal: formatDateForInput(initialData.tanggal || ''),
-        tanggal_seminar: formatDateForInput(initialData.tanggal_seminar || '')
+        tanggal: formatDateForInput(initialData.tanggal || '')
       };
       
       setFormData(updatedFormData);
@@ -121,7 +117,7 @@ export function FormSeminarHasil({ onClose, initialData = {}, onSave, isEditMode
             <li>Ringkasan seminar hasil skripsi (empat rangkap) tertanda Pembimbing Utama</li>
             <li>Surat Keterangan Bebas Pemakaian Laboratorium</li>
             <li>Undangan kepada dosen dan rekan</li>
-            <li>Formulir Penilaian dan Berita Acara</li>
+            <li>Formulir Penilaian</li>
           </ol>
         </div>
       </div>
@@ -144,67 +140,9 @@ export function FormSeminarHasil({ onClose, initialData = {}, onSave, isEditMode
                 required
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Tanggal Seminar Hasil <span className="text-red-500">*</span></label>
-              <input 
-                type="date" 
-                id="tanggal_seminar"
-                name="tanggal_seminar"
-                value={formData.tanggal_seminar || ''}
-                onChange={handleInputChange}
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                min={formData.tanggal || new Date().toISOString().split('T')[0]}
-                required
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Waktu Pelaksanaan <span className="text-red-500">*</span></label>
-              <input 
-                type="time" 
-                id="waktu"
-                name="waktu"
-                value={formData.waktu}
-                onChange={handleInputChange}
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                required
-              />
-            </div>
           </div>
 
-            {/* Ruangan Seminar */}
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Tempat Pelaksanaan Seminar Hasil: <span className="text-red-500">*</span></label>
-              <div className="grid grid-cols-3 gap-4 text-sm mt-3">
-                <label className="flex items-center gap-2">
-                  <input 
-                    type="radio" 
-                    name="ruangan" 
-                    value="Zoom Meeting" 
-                    checked={formData.ruangan === 'Zoom Meeting'}
-                    onChange={handleInputChange}
-                  /> Zoom Meeting
-                </label>
-                <label className="flex items-center gap-2">
-                  <input 
-                    type="radio" 
-                    name="ruangan" 
-                    value="Ruang Seminar K" 
-                    checked={formData.ruangan === 'Ruang Seminar K'}
-                    onChange={handleInputChange}
-                  /> Ruang Seminar K
-                </label>
-                <label className="flex items-center gap-2">
-                  <input 
-                    type="radio" 
-                    name="ruangan" 
-                    value="Ruang Seminar M2" 
-                    checked={formData.ruangan === 'Ruang Seminar M2'}
-                    onChange={handleInputChange}
-                  /> Ruang Seminar M2
-                </label>
-              </div>
-            </div>
-
+            {/* Judul Skripsi */}
             <div className="space-y-1">
               <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
               <textarea 

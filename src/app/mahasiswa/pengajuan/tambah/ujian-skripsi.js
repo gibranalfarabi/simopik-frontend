@@ -11,15 +11,11 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
     penguji2: '',
     pembahas: '',
     tanggal: '',
-    tanggal_ujian: '',
-    waktu: '',
-    ruangan: '',
     kategori: '',
     status: 'Diajukan',
     jenis: 'Ujian Skripsi',
     file: null,
-    file2: null,
-    skor_toefl: ''
+    file2: null
   };
 
   const [formData, setFormData] = useState(initialFormData);
@@ -38,12 +34,8 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
         ...initialData,
         // Ensure no undefined values
         tanggal: initialData.tanggal || '',
-        tanggal_ujian: initialData.tanggal_ujian || '',
-        waktu: initialData.waktu || '',
-        ruangan: initialData.ruangan || '',
         kategori: initialData.kategori || '',
-        pembahas: initialData.pembahas || '',
-        skor_toefl: initialData.skor_toefl || ''
+        pembahas: initialData.pembahas || ''
       });
       
       if (initialData.file) setFile(initialData.file);
@@ -79,8 +71,7 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
       status: isEditMode ? formData.status : 'Diajukan',
       id: isEditMode ? (initialData ? initialData.id : null) : Date.now(),
       // Pastikan semua field memiliki nilai default
-      kategori: formData.kategori || '',
-      ruangan: formData.ruangan || ''
+      kategori: formData.kategori || ''
     };
     
     onSave(submissionData, isEditMode ? (initialData ? initialData.id : null) : null);
@@ -145,7 +136,7 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
             <li>Surat pemindahtanganan data skripsi</li>
             <li>Sertifikat PKKMB </li>
             <li>Undangan kepada dosen</li>
-            <li>Formulir Penilaian dan Berita Acara</li>
+            <li>Formulir Penilaian</li>
             <li>Kritik saran</li>
             <li>Draft skripsi yang ditandatangani asli oleh pembimbing utama/ketua 
                 dan pembimbing pembantu/sekretaris</li>
@@ -168,64 +159,9 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
                 required
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Tanggal Ujian Skripsi <span className="text-red-500">*</span></label>
-              <input 
-                type="date" 
-                name="tanggal_ujian"
-                value={formData.tanggal_ujian}
-                onChange={handleInputChange}
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                required
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Waktu Pelaksanaan Ujian Skripsi <span className="text-red-500">*</span></label>
-              <input 
-                type="time" 
-                name="waktu"
-                value={formData.waktu}
-                onChange={handleInputChange}
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                required
-              />
-            </div>
           </div>
 
-          {/* Ruangan Seminar */}
-          <div className="space-y-1">
-            <label className="text-sm text-gray-700">Tempat Pelaksanaan Ujian Skripsi: <span className="text-red-500">*</span></label>
-            <div className="grid grid-cols-3 gap-4 text-sm mt-3">
-              <label className="flex items-center gap-2">
-                <input 
-                  type="radio" 
-                  name="kategori" 
-                  value="Zoom Meeting" 
-                  checked={formData.kategori === 'Zoom Meeting'}
-                  onChange={handleInputChange}
-                /> Zoom Meeting
-              </label>
-              <label className="flex items-center gap-2">
-                <input 
-                  type="radio" 
-                  name="kategori" 
-                  value="Ruang Seminar K" 
-                  checked={formData.kategori === 'Ruang Seminar K'}
-                  onChange={handleInputChange}
-                /> Ruang Seminar K
-              </label>
-              <label className="flex items-center gap-2">
-                <input 
-                  type="radio" 
-                  name="kategori" 
-                  value="Ruang Seminar M2" 
-                  checked={formData.kategori === 'Ruang Seminar M2'}
-                  onChange={handleInputChange}
-                /> Ruang Seminar M2
-              </label>
-            </div>
-          </div>
-
+          {/* Judul Skripsi */}
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
             <textarea 
@@ -285,27 +221,9 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
             />
           </div>
 
-            {/*Skor TOEFL*/}
-            <div className="space-y-1 -mt-2">
-              <label className="text-sm text-gray-700">
-                Skor TOEFL <span className="text-red-500">*</span>
-              </label>
-              <input 
-                type="number" 
-                name="skor_toefl"
-                value={formData.skor_toefl || ''}
-                onChange={handleInputChange}
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                placeholder="Masukkan skor TOEFL" 
-                required
-                min="0"
-                max="677"
-              />
-            </div>
-            
-            {/*Publikasi Penelitian*/}
-            <div className="space-y-1">
-                <label className="text-sm text-gray-700">Luaran Skripsi:</label>
+          {/*Publikasi Penelitian*/}
+          <div className="space-y-1">
+                <label className="text-sm text-gray-700">Luaran Skripsi: <span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-3 gap-4 text-sm mt-3">
                     <label className="flex items-center gap-2">
                         <input type="radio" name="luaran" value="Seminar Lokal" /> Seminar Lokal
@@ -316,47 +234,35 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
                     <label className="flex items-center gap-2">
                         <input type="radio" name="luaran" value="Seminar Internasional" /> Seminar Internasional
                     </label>
-                </div>
-            </div>
-
-            <div className="space-y-1">
-                <label className="text-sm text-gray-700">Artikel Ilmiah: <span className="text-red-500">*</span></label>
-                <div className="grid grid-cols-3 gap-4 text-sm mt-3">
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="artikel" value="Prosiding" /> Prosiding
+                        <input type="radio" name="luaran" value="Prosiding" /> Prosiding
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="artikel" value="Jurnal Tidak Terakreditasi" /> Jurnal Tidak Terakreditasi
+                        <input type="radio" name="luaran" value="Jurnal Tidak Terakreditasi" /> Jurnal Tidak Terakreditasi
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="artikel" value="Jurnal Terakreditasi Nasional" /> Jurnal Terakreditasi Nasional
+                        <input type="radio" name="luaran" value="Jurnal Terakreditasi Nasional" /> Jurnal Terakreditasi Nasional
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="artikel" value="Jurnal Terakreditasi Internasional" /> Jurnal Terakreditasi Internasional
+                        <input type="radio" name="luaran" value="Jurnal Terakreditasi Internasional" /> Jurnal Terakreditasi Internasional
                     </label>
-                    <label className="flex items-center gap-2">
-                        <input type="radio" name="artikel" value="Tidak ada" /> Tidak ada
-                    </label>
-                </div>
-            </div>
-
-            <div className="space-y-1">
-                <label className="text-sm text-gray-700">Lain-lain:</label>
-                <div className="grid grid-cols-3 gap-4 text-sm mt-3">
                     <label className="flex items-center gap-2">
                         <input 
                             type="radio" 
-                            name="lainnya" 
+                            name="luaran" 
                             value="Buku" 
                             onChange={() => setShowOtherInput(false)} 
                         /> 
                         Buku
                     </label>
+                    <label className="flex items-center gap-2">
+                        <input type="radio" name="luaran" value="Tidak ada" /> Tidak ada
+                    </label>
                     <div className="flex items-center gap-2 col-span-2">
                         <label className="flex items-center gap-2">
                             <input 
                                 type="radio" 
-                                name="lainnya" 
+                                name="luaran" 
                                 value="Other"
                                 onChange={() => setShowOtherInput(true)} 
                             />

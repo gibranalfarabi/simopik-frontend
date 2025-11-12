@@ -130,17 +130,15 @@ export default function ModalJadwal({ onClose, onSave, initialData }) {
                 <label className="block text-sm font-medium text-gray-700">
                   Ruangan <span className="text-red-500">*</span>
                 </label>
-                <select
+                <input
+                  type="text"
                   name="ruangan"
-                  value={formData.ruangan}
+                  value={formData.ruangan || ''}
                   onChange={handleChange}
+                  placeholder="Masukkan Nama Ruangan"
                   className="w-full border border-gray-400 rounded-md px-3 py-2 text-sm"
                   required
-                >
-                  <option value="" disabled>Pilih Ruangan</option>
-                  <option value="R. Seminar K">Ruang Seminar K</option>
-                  <option value="R. Seminar M2">Ruang Seminar M2</option>
-                </select>
+                />
               </div>
 
               {/* Action Buttons */}

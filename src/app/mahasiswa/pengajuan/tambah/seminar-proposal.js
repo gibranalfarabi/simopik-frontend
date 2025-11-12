@@ -10,9 +10,6 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
     penguji1: '',
     penguji2: '',
     tanggal: '',
-    tanggal_seminar: '',
-    waktu: '',
-    ruangan: '',
     status: 'Diajukan',
     jenis: 'Seminar Proposal Penelitian (Kolokium)'
   });
@@ -24,39 +21,32 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
   // Fungsi untuk memformat tanggal ke format YYYY-MM-DD
   const formatDateForInput = (dateString) => {
     if (!dateString) return '';
-    // Jika sudah dalam format YYYY-MM-DD, langsung kembalikan
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return dateString;
     
-    // Coba parsing tanggal dari format Indonesia (DD/MM/YYYY)
     const parts = dateString.split('/');
     if (parts.length === 3) {
       const [dd, mm, yyyy] = parts;
       return `${yyyy}-${mm.padStart(2, '0')}-${dd.padStart(2, '0')}`;
     }
     
-    // Coba parsing dari objek Date
     const date = new Date(dateString);
     if (!isNaN(date.getTime())) {
       return date.toISOString().split('T')[0];
     }
     
-    return ''; // Kembalikan string kosong jika tidak bisa diparsing
+    return ''; 
   };
 
   // Initialize form with initialData when in edit mode
   useEffect(() => {
     if (isEditMode && initialData) {
-      // Pastikan semua field yang diperlukan ada di initialData
       const formData = {
         judul: initialData.judul || '',
         pembimbing1: initialData.pembimbing1 || '',
         pembimbing2: initialData.pembimbing2 || '',
         penguji1: initialData.penguji1 || '',
         penguji2: initialData.penguji2 || '',
-        tanggal: formatDateForInput(initialData.tanggal), // Format tanggal untuk input
-        tanggal_seminar: formatDateForInput(initialData.tanggal_seminar),
-        waktu: initialData.waktu || '',
-        ruangan: initialData.ruangan || '',
+        tanggal: formatDateForInput(initialData.tanggal),
         status: initialData.status || 'Diajukan',
         jenis: initialData.jenis || 'Seminar Proposal Penelitian (Kolokium)'
       };
@@ -64,17 +54,13 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
       setFormData(formData);
       setIsVerified(true);
     } else if (!isEditMode) {
-      // For new forms, set default values
       setFormData({
         judul: '',
         pembimbing1: '',
         pembimbing2: '',
         penguji1: '',
         penguji2: '',
-        tanggal: '', // Kosongkan tanggal pendaftaran untuk pengajuan baru
-        tanggal_seminar: '',
-        waktu: '',
-        ruangan: '',
+        tanggal: '',
         status: 'Diajukan',
         jenis: 'Seminar Proposal Penelitian (Kolokium)'
       });
@@ -124,6 +110,7 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
     const submissionData = {
       ...formData,
       file: file || initialData.file,
+      file2: file2 || initialData.file2,
       status: isEditMode ? formData.status : 'Diajukan',
       id: isEditMode ? initialData.id : Date.now()
     };
@@ -154,7 +141,7 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
             <li>Transkrip nilai terbaru</li>
             <li>Bukti pembayaran UKT terbaru</li>
             <li>Undangan kepada dosen dan rekan</li>
-            <li>Formulir penilaian dan berita acara</li>
+            <li>Formulir penilaian</li>
             <li>Usul penelitian sementara (draft proposal)</li>
           </ol>
         </div>
@@ -178,67 +165,9 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
                 required
               />
             </div>
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Tanggal Seminar Proposal <span className="text-red-500">*</span></label>
-              <input 
-                type="date" 
-                id="tanggal_seminar"
-                name="tanggal_seminar"
-                value={formData.tanggal_seminar || ''}
-                onChange={handleInputChange}
-                className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-                min={formData.tanggal || new Date().toISOString().split('T')[0]}
-                required
-              />
-            </div>
-            <div className="space-y-1">
-              <label className="text-sm text-gray-700">Waktu Pelaksanaan Seminar Proposal <span className="text-red-500">*</span></label>
-              <input
-                type="time"
-                id="waktu"
-                name="waktu"
-                value={formData.waktu}
-                onChange={handleInputChange}
-                className="w-full px-4 py-2 border border-gray-400 rounded-lg text-sm"
-                required
-              />
-            </div>
           </div>
-
-          {/* Ruangan Seminar */}
-          <div className="space-y-1">
-            <label className="text-sm text-gray-700">Tempat Pelaksanaan Seminar Proposal: <span className="text-red-500">*</span></label>
-            <div className="grid grid-cols-3 gap-4 text-sm mt-3">
-              <label className="flex items-center gap-2">
-                <input 
-                  type="radio" 
-                  name="ruangan" 
-                  value="Zoom Meeting" 
-                  checked={formData.ruangan === 'Zoom Meeting'}
-                  onChange={handleInputChange}
-                /> Zoom Meeting
-              </label>
-              <label className="flex items-center gap-2">
-                <input 
-                  type="radio" 
-                  name="ruangan" 
-                  value="Ruang Seminar K" 
-                  checked={formData.ruangan === 'Ruang Seminar K'}
-                  onChange={handleInputChange}
-                /> Ruang Seminar K
-              </label>
-              <label className="flex items-center gap-2">
-                <input 
-                  type="radio" 
-                  name="ruangan" 
-                  value="Ruang Seminar M2" 
-                  checked={formData.ruangan === 'Ruang Seminar M2'}
-                  onChange={handleInputChange}
-                /> Ruang Seminar M2
-              </label>
-            </div>
-          </div>
-
+          
+          {/* Judul Skripsi */}
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
             <textarea

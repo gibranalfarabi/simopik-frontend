@@ -15,6 +15,7 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
   
   const [isVerified, setIsVerified] = useState(false);
   const [file, setFile] = useState(null);
+  const [file2, setFile2] = useState(null);
 
   // Initialize form with initialData when in edit mode
   useEffect(() => {
@@ -42,6 +43,7 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
     const submissionData = {
       ...formData,
       file: file || initialData.file,
+      file2: file2 || initialData.file2,
       status: isEditMode ? formData.status : 'Diajukan',
       id: isEditMode ? initialData.id : Date.now()
     };
@@ -60,15 +62,26 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
     }
   };
 
+  const handleFileChange2 = (e) => {
+    if (e.target.files && e.target.files[0]) {
+      setFile2(e.target.files[0]);
+    }
+  };
+
   const removeFile = () => {
     setFile(null);
     document.getElementById('file-upload').value = '';
   };
 
+  const removeFile2 = () => {
+    setFile2(null);
+    document.getElementById('file-upload-2').value = '';
+  };
+
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Syarat & Dokumen */}
-      <div className="grid grid-cols-1 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
+      <div className="grid grid-cols-2 gap-6 bg-[#E5FBFD] rounded-lg border border-blue-200 p-6 pl-5">
         <div>
           <h3 className="text-blue-700 font-semibold mb-2 text-sm pl-1">🗎 Syarat:</h3>
           <ul className="list-disc pl-5 text-sm space-y-1 text-blue-700">
@@ -78,26 +91,18 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
             <li>Nama file mengikuti ketentuan berikut: PS_NPM_Nama (Contoh: BDI_NPM_Aliando Syarief)</li>
           </ul>
         </div>
+        <div>
+          <h3 className="text-blue-700 font-semibold mb-2 text-sm">🗐 Dokumen yang Diperlukan:</h3>
+          <ol className="list-decimal pl-5 text-sm space-y-1 text-blue-700">
+            <li>Formulir masukan penguji</li>
+            <li>Formulir bukti penerimaan/kelengkapan skripsi</li>
+            <li>Draft Skripsi (mengikuti panduan)</li>
+          </ol>
+        </div>
       </div>
 
       {/* Form Input Mahasiswa */}
       <div className="bg-white p-6 pb-8 rounded-lg border border-gray-200">
-        <div className="space-y-6">
-          <div className="space-y-1">
-            <label className="text-sm text-gray-700">
-              Angkatan (Tulis tahunnya saja, contoh: 2020) <span className="text-red-500">*</span>
-            </label>
-            <input 
-              type="number" 
-              name="angkatan"
-              value={formData.angkatan}
-              onChange={handleInputChange}
-              className="w-full border border-gray-400 rounded px-3 py-2 text-sm mt-1" 
-              placeholder="Masukkan tahun angkatan" 
-              required
-            />
-          </div>
-
           <div className="space-y-1">
             <label className="text-sm text-gray-700">Judul Skripsi <span className="text-red-500">*</span></label>
             <textarea 
@@ -110,15 +115,14 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
               placeholder="Masukkan judul skripsi..." 
             />
           </div>
-        </div>
       </div>
 
       {/* Upload File */}
       <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200">
         <div className="space-y-4">
           <div>
-            <label className="text-sm text-gray-700">Unggah Skripsi <span className="text-red-500">*</span></label><br></br>
-            <label className="text-xs text-gray-600">Upload dokumen dengan format .PDF maksimal 10 MB</label>
+            <label className="text-sm text-gray-700">Berkas Persyaratan Layak Cetak Skripsi No 1 & 2 <span className="text-red-500">*</span></label><br></br>
+            <label className="text-xs text-gray-600">Scan dokumen secara jelas dan berurut, konversi menjadi file .PDF dengan ukuran maksimal 10 MB</label>
             <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center text-gray-500 cursor-pointer hover:bg-gray-50 mt-2" onClick={() => document.getElementById('file-upload').click()}>
               <input
                 id="file-upload"
@@ -143,6 +147,42 @@ export function FormLayakCetak({ onClose, onSave, isEditMode = false, initialDat
                   onClick={(e) => {
                     e.stopPropagation();
                     removeFile();
+                  }}
+                  className="text-red-500 hover:text-red-700 cursor-pointer"
+                >
+                  <span className="material-icons">delete</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div>
+            <label className="text-sm text-gray-700">Unggah Draft Skripsi <span className="text-red-500">*</span></label><br></br>
+            <label className="text-xs text-gray-600">Upload dokumen dengan format .PDF maksimal 10 MB</label>
+            <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center text-gray-500 cursor-pointer hover:bg-gray-50 mt-2" onClick={() => document.getElementById('file-upload-2').click()}>
+              <input
+                id="file-upload-2"
+                type="file"
+                className="hidden"
+                accept=".pdf"
+                onChange={handleFileChange2}
+              />
+              <span className="material-icons text-4xl mb-2 block text-gray-400">upload_file</span>
+              <p>Click to browse or drag files</p>
+            </div>
+            
+            {/* Tampilkan file yang diupload */}
+            {file2 && (
+              <div className="mt-3 flex items-center justify-between bg-gray-50 p-3 rounded">
+                <div className="flex items-center">
+                  <span className="material-icons text-gray-500 mr-2">description</span>
+                  <span className="text-sm text-gray-700">{file2.name}</span>
+                </div>
+                <button 
+                  type="button" 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeFile2();
                   }}
                   className="text-red-500 hover:text-red-700 cursor-pointer"
                 >

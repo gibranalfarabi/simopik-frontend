@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 export default function ModalBimbingan({ onClose, onSave, initialData, isEditMode = false }) {
   const [formData, setFormData] = useState({
     tanggal: "",
+    tujuanBimbingan: "",
     dosen: "",
     peranDosen: "",
     keterangan: ""
@@ -17,6 +18,7 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
     if (isEditMode && initialData) {
       setFormData({
         tanggal: initialData.tanggal || "",
+        tujuanBimbingan: initialData.tujuanBimbingan || "",
         dosen: initialData.dosen || "",
         peranDosen: initialData.peranDosen || "",
         keterangan: initialData.keterangan || ""
@@ -53,7 +55,7 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
     e.preventDefault();
     
     // Validate form
-    if (!formData.tanggal || !formData.dosen || !formData.peranDosen || !formData.keterangan) {
+    if (!formData.tanggal || !formData.tujuanBimbingan || !formData.dosen || !formData.peranDosen || !formData.keterangan) {
       alert('Harap lengkapi semua field yang wajib diisi');
       return;
     }
@@ -77,6 +79,7 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
     if (!isEditMode) {
       setFormData({
         tanggal: "",
+        tujuanBimbingan: "",
         dosen: "",
         peranDosen: "",
         keterangan: ""
@@ -108,18 +111,37 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
         <div className="overflow-y-auto flex-1 p-6">
           <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200 mb-6">
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-700">
-                  Tanggal Bimbingan <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="date"
-                  name="tanggal"
-                  value={formData.tanggal}
-                  onChange={handleChange}
-                  className="w-[200px] border border-gray-400 rounded-md px-3 py-2 text-sm"
-                  required
-                />
+              <div className="flex gap-6">
+                <div className="flex-1 space-y-2">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Tanggal Bimbingan <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    name="tanggal"
+                    value={formData.tanggal}
+                    onChange={handleChange}
+                    className="w-[250px] border border-gray-400 rounded-md px-3 py-2 text-sm"
+                    required
+                  />
+                </div>
+                <div className="flex-2 space-y-2">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Tujuan Bimbingan <span className="text-red-500">*</span>
+                  </label>
+                  <select
+                    name="tujuanBimbingan"
+                    value={formData.tujuanBimbingan || ''}
+                    onChange={handleChange}
+                    className="w-[300px] border border-gray-400 rounded-md px-3 py-2 text-sm"
+                    required
+                  >
+                    <option value="" disabled>Pilih Tujuan Bimbingan</option>
+                    <option value="Seminar Proposal">Seminar Proposal</option>
+                    <option value="Seminar Hasil">Seminar Hasil</option>
+                    <option value="Ujian Skripsi">Ujian Skripsi</option>
+                  </select>
+                </div>
               </div>
 
               <div className="space-y-2">
