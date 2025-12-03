@@ -357,7 +357,7 @@ export function FormSeminarProposal({ onClose, initialData = {}, onSave, isEditM
           className="bg-[#3F87F5] text-white px-4 py-2 rounded text-sm hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
           disabled={!isVerified}
         >
-          {isEditMode ? 'Simpan Perubahan' : 'Submit'}
+          {isEditMode ? 'Simpan' : 'Submit'}
         </button>
       </div>
     </form>

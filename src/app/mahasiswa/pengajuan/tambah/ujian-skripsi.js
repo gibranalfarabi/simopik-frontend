@@ -12,6 +12,7 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
     pembahas: '',
     tanggal: '',
     kategori: '',
+    luaran: '',
     status: 'Diajukan',
     jenis: 'Ujian Skripsi',
     file: null,
@@ -35,7 +36,8 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
         // Ensure no undefined values
         tanggal: initialData.tanggal || '',
         kategori: initialData.kategori || '',
-        pembahas: initialData.pembahas || ''
+        pembahas: initialData.pembahas || '',
+        luaran: initialData.luaran || ''
       });
       
       if (initialData.file) setFile(initialData.file);
@@ -226,37 +228,38 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
                 <label className="text-sm text-gray-700">Luaran Skripsi: <span className="text-red-500">*</span></label>
                 <div className="grid grid-cols-3 gap-4 text-sm mt-3">
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Seminar Lokal" /> Seminar Lokal
+                        <input type="radio" name="luaran" value="Seminar Lokal" checked={formData.luaran === 'Seminar Lokal'} onChange={handleInputChange}/> Seminar Lokal
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Seminar Nasional" /> Seminar Nasional
+                        <input type="radio" name="luaran" value="Seminar Nasional" checked={formData.luaran === 'Seminar Nasional'} onChange={handleInputChange}/> Seminar Nasional
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Seminar Internasional" /> Seminar Internasional
+                        <input type="radio" name="luaran" value="Seminar Internasional" checked={formData.luaran === 'Seminar Internasional'} onChange={handleInputChange}/> Seminar Internasional
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Prosiding" /> Prosiding
+                        <input type="radio" name="luaran" value="Prosiding" checked={formData.luaran === 'Prosiding'} onChange={handleInputChange}/> Prosiding
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Jurnal Tidak Terakreditasi" /> Jurnal Tidak Terakreditasi
+                        <input type="radio" name="luaran" value="Jurnal Tidak Terakreditasi" checked={formData.luaran === 'Jurnal Tidak Terakreditasi'} onChange={handleInputChange}/> Jurnal Tidak Terakreditasi
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Jurnal Terakreditasi Nasional" /> Jurnal Terakreditasi Nasional
+                        <input type="radio" name="luaran" value="Jurnal Terakreditasi Nasional" checked={formData.luaran === 'Jurnal Terakreditasi Nasional'} onChange={handleInputChange}/> Jurnal Terakreditasi Nasional
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Jurnal Terakreditasi Internasional" /> Jurnal Terakreditasi Internasional
+                        <input type="radio" name="luaran" value="Jurnal Terakreditasi Internasional" checked={formData.luaran === 'Jurnal Terakreditasi Internasional'} onChange={handleInputChange}/> Jurnal Terakreditasi Internasional
                     </label>
                     <label className="flex items-center gap-2">
                         <input 
                             type="radio" 
                             name="luaran" 
                             value="Buku" 
-                            onChange={() => setShowOtherInput(false)} 
+                            checked={formData.luaran === 'Buku'} 
+                            onChange={handleInputChange} 
                         /> 
                         Buku
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="radio" name="luaran" value="Tidak ada" /> Tidak ada
+                        <input type="radio" name="luaran" value="Tidak ada" checked={formData.luaran === 'Tidak ada'} onChange={handleInputChange}/> Tidak ada
                     </label>
                     <div className="flex items-center gap-2 col-span-2">
                         <label className="flex items-center gap-2">
@@ -264,7 +267,8 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
                                 type="radio" 
                                 name="luaran" 
                                 value="Other"
-                                onChange={() => setShowOtherInput(true)} 
+                                checked={formData.luaran === 'Other'}
+                                onChange={handleInputChange} 
                             />
                             Other:
                         </label>
@@ -272,7 +276,7 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
                             <input
                                 type="text"
                                 value={otherValue}
-                                onChange={(e) => setOtherValue(e.target.value)}
+                                onChange={handleInputChange}
                                 className="px-1 py-1 text-s"
                                 placeholder="_______________________"
                             />
@@ -400,18 +404,18 @@ export function FormUjianSkripsi({ onClose, onSave, isEditMode = false, initialD
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2 border border-gray-400 rounded text-sm hover:bg-gray-100"
+          className="px-4 py-2 border border-gray-400 rounded text-sm hover:bg-gray-100 cursor-pointer"
         >
           Batal
         </button>
         <button
           type="submit"
           disabled={!isVerified}
-          className={`px-4 py-2 rounded text-sm text-white ${
+          className={`px-4 py-2 rounded text-sm text-white cursor-pointer ${
             isVerified ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-400 cursor-not-allowed'
           }`}
         >
-          {isEditMode ? 'Simpan Perubahan' : 'Submit'}
+          {isEditMode ? 'Simpan' : 'Submit'}
         </button>
       </div>
     </form>

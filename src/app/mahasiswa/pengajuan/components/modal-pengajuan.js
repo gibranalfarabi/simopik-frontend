@@ -54,7 +54,7 @@ export default function ModalPengajuan({ onClose, initialData, isEditMode = fals
               onChange={(e) => setJenisPengajuan(e.target.value)}
               className={`border border-gray-400 rounded px-3 py-2 w-full cursor-pointer ${
                 !jenisPengajuan ? 'text-gray-400 text-sm' : 'text-gray-800 text-sm'
-              } ${isEditMode ? 'bg-gray-100 cursor-not-allowed' : ''}`}
+              } ${isEditMode ? 'bg-gray-100 pointer-events-none' : ''}`}
               disabled={isEditMode}
               required
             >

@@ -27,6 +27,7 @@ export default function BimbinganDosenPembimbing() {
       nama: "Ahmad Fauzi",
       npm: "2015061012",
       prodi: "Teknik Informatika",
+      tujuanBimbingan: "Seminar Proposal",
       tanggal: "2025-10-28",
       peranDosen: "Pembimbing 1",
       status: "Disetujui"
@@ -36,6 +37,7 @@ export default function BimbinganDosenPembimbing() {
       nama: "Dewi Lestari",
       npm: "2015061013",
       prodi: "Sistem Informasi",
+      tujuanBimbingan: "Seminar Hasil",
       tanggal: "2025-10-25",
       peranDosen: "Pembimbing 1",
       status: "Menunggu"
@@ -45,6 +47,7 @@ export default function BimbinganDosenPembimbing() {
       nama: "Budi Santoso",
       npm: "2015061014",
       prodi: "Teknik Informatika",
+      tujuanBimbingan: "Seminar Hasil",
       tanggal: "2025-10-20",
       peranDosen: "Pembimbing 2",
       status: "Ditolak"
@@ -54,6 +57,7 @@ export default function BimbinganDosenPembimbing() {
       nama: "Citra Ayu",
       npm: "2015061015",
       prodi: "Sistem Informasi",
+      tujuanBimbingan: "Ujian Komprehensif",
       tanggal: "2025-10-18",
       peranDosen: "Pembimbing 1",
       status: "Disetujui"
@@ -63,6 +67,7 @@ export default function BimbinganDosenPembimbing() {
       nama: "Eko Prasetyo",
       npm: "2015061016",
       prodi: "Teknik Informatika",
+      tujuanBimbingan: "Ujian Komprehensif",
       tanggal: "2025-10-15",
       peranDosen: "Pembimbing 2",
       status: "Disetujui"
@@ -75,6 +80,7 @@ export default function BimbinganDosenPembimbing() {
       item.nama.toLowerCase().includes(query.toLowerCase()) ||
       item.npm.toLowerCase().includes(query.toLowerCase()) ||
       item.prodi.toLowerCase().includes(query.toLowerCase()) ||
+      item.tujuanBimbingan.toLowerCase().includes(query.toLowerCase()) ||
       item.peranDosen.toLowerCase().includes(query.toLowerCase()) ||
       item.tanggal.toLowerCase().includes(query.toLowerCase())
     );

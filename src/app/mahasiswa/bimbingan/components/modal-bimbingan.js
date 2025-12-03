@@ -6,7 +6,6 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
     tanggal: "",
     tujuanBimbingan: "",
     dosen: "",
-    peranDosen: "",
     keterangan: ""
   });
   
@@ -20,7 +19,6 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
         tanggal: initialData.tanggal || "",
         tujuanBimbingan: initialData.tujuanBimbingan || "",
         dosen: initialData.dosen || "",
-        peranDosen: initialData.peranDosen || "",
         keterangan: initialData.keterangan || ""
       });
       if (initialData.file) {
@@ -55,7 +53,7 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
     e.preventDefault();
     
     // Validate form
-    if (!formData.tanggal || !formData.tujuanBimbingan || !formData.dosen || !formData.peranDosen || !formData.keterangan) {
+    if (!formData.tanggal || !formData.tujuanBimbingan || !formData.dosen || !formData.keterangan) {
       alert('Harap lengkapi semua field yang wajib diisi');
       return;
     }
@@ -81,7 +79,6 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
         tanggal: "",
         tujuanBimbingan: "",
         dosen: "",
-        peranDosen: "",
         keterangan: ""
       });
       setFile(null);
@@ -159,23 +156,6 @@ export default function ModalBimbingan({ onClose, onSave, initialData, isEditMod
                   <option value="Dr. Ahmad S.T., M.T.">Dr. Ahmad S.T., M.T.</option>
                   <option value="Dr. Siti M.Kom.">Dr. Siti M.Kom.</option>
                   <option value="Dr. Budi Santoso, M.T.">Dr. Budi Santoso, M.T.</option>
-                </select>
-              </div>
-
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-700">
-                  Peran Dosen <span className="text-red-500">*</span>
-                </label>
-                <select
-                  name="peranDosen"
-                  value={formData.peranDosen || ''}
-                  onChange={handleChange}
-                  className="w-full border border-gray-400 rounded-md px-3 py-2 text-sm"
-                  required
-                >
-                  <option value="" disabled>Pilih Peran Dosen</option>
-                  <option value="Dosen Pembimbing 1">Dosen Pembimbing 1</option>
-                  <option value="Dosen Pembimbing 2">Dosen Pembimbing 2</option>
                 </select>
               </div>
 

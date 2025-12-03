@@ -76,6 +76,15 @@ export default function CommentModal({
 
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
+                  Tujuan Bimbingan
+                </label>
+                <div className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-gray-50">
+                  {bimbingan.tujuanBimbingan}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-gray-700">
                   Keterangan Mahasiswa
                 </label>
                 <div className="border border-gray-200 rounded-md px-3 py-2 text-sm bg-gray-50 min-h-[100px]">
@@ -85,7 +94,7 @@ export default function CommentModal({
 
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
-                  Beri Komentar
+                  Beri Komentar <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   className="w-full border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"

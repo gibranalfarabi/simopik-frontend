@@ -4,7 +4,6 @@ import { useState } from "react";
 export default function ModalJadwal({ onClose, onSave, initialData }) {
   const [formData, setFormData] = useState(initialData || {
     keterangan: "",
-    dosen: "",
     tanggal: "",
     jam: "",
     ruangan: ""
@@ -55,7 +54,7 @@ export default function ModalJadwal({ onClose, onSave, initialData }) {
         <div className="overflow-y-auto flex-1 p-6">
           <div className="bg-white p-6 pt-4 rounded-lg border border-gray-200 mb-6">
             <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-3 gap-4">
                 {/* Tanggal */}
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700">
@@ -70,7 +69,9 @@ export default function ModalJadwal({ onClose, onSave, initialData }) {
                     required
                   />
                 </div>
-
+                </div>
+                
+                <div className="grid grid-cols-3 gap-4">
                 {/* Jam */}
                 <div className="space-y-2">
                   <label className="block text-sm font-medium text-gray-700">
@@ -85,25 +86,6 @@ export default function ModalJadwal({ onClose, onSave, initialData }) {
                     required
                   />
                 </div>
-              </div>
-
-              {/* Dosen */}
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-gray-700">
-                  Dosen Pembimbing Utama <span className="text-red-500">*</span>
-                </label>
-                <select
-                  name="dosen"
-                  value={formData.dosen}
-                  onChange={handleChange}
-                  className="w-full border border-gray-400 rounded-md px-3 py-2 text-sm"
-                  required
-                >
-                  <option value="" disabled>Pilih Dosen</option>
-                  <option value="Dr. Ahmad S.T., M.T.">Dr. Ahmad S.T., M.T.</option>
-                  <option value="Dr. Siti M.Kom.">Dr. Siti M.Kom.</option>
-                  <option value="Dr. Budi Santoso, M.T.">Dr. Budi Santoso, M.T.</option>
-                </select>
               </div>
 
               {/* Keterangan */}

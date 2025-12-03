@@ -340,7 +340,7 @@ export function FormUsulJudul({ onClose, initialData = {}, onSave, isEditMode = 
           }`}
           disabled={!isVerified}
         >
-          {isEditMode ? 'Update' : 'Submit'}
+          {isEditMode ? 'Simpan' : 'Submit'}
         </button>
       </div>
     </form>
