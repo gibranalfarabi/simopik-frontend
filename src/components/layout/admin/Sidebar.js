@@ -1,4 +1,11 @@
+"use client";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
 export default function Sidebar({ sidebarOpen }) {
+  const pathname = usePathname();
+  const isActive = (path) => pathname === path;
+
   return (
     <aside
       className={`${
@@ -26,53 +33,74 @@ export default function Sidebar({ sidebarOpen }) {
         <hr className="w-full border-t-2 border-white mb-6" />
         <ul className={`space-y-2 ${sidebarOpen ? "" : "flex flex-col items-center"}`}>
           <li>
-            <a
+            <Link
               href="/admin"
               className={`flex items-center ${
                 sidebarOpen ? "px-4 py-3" : "justify-center py-3"
-              } rounded-lg bg-[#0026A0] text-white font-semibold`}
+              } rounded-lg ${
+                isActive("/admin") ? 'bg-[#0026A0] text-white font-semibold' : 'text-white hover:bg-[#0026A0]'
+              }`}
             >
               <span className="material-icons mr-3 text-2xl">dashboard</span>
               {sidebarOpen && "Dashboard"}
-            </a>
+            </Link>
           </li>
           <li>
-            <a
+            <Link
               href="/admin/verifikasi-seminar"
               className={`flex items-center ${
                 sidebarOpen ? "px-4 py-3" : "justify-center py-3"
-              } rounded-lg text-white hover:bg-[#0026A0]`}
+              } rounded-lg ${
+                isActive("/admin/verifikasi-seminar") ? 'bg-[#0026A0] text-white font-semibold' : 'text-white hover:bg-[#0026A0]'
+              }`}
             >
               <span className="material-icons mr-3 text-2xl">check_box</span>
               {sidebarOpen && "Verifikasi Seminar dan Ujian Skripsi"}
-            </a>
+            </Link>
           </li>
           <li>
-            <a
+            <Link
               href="/admin/data-dosen"
               className={`flex items-center ${
                 sidebarOpen ? "px-4 py-3" : "justify-center py-3"
-              } rounded-lg text-white hover:bg-[#0026A0]`}
+              } rounded-lg ${
+                isActive("/admin/data-dosen") ? 'bg-[#0026A0] text-white font-semibold' : 'text-white hover:bg-[#0026A0]'
+              }`}
             >
               <span className="material-icons mr-3 text-2xl">groups</span>
               {sidebarOpen && "Data Dosen"}
-            </a>
+            </Link>
           </li>
           <li>
-            <a
+            <Link
               href="/admin/data-mahasiswa"
               className={`flex items-center ${
                 sidebarOpen ? "px-4 py-3" : "justify-center py-3"
-              } rounded-lg text-white hover:bg-[#0026A0]`}
+              } rounded-lg ${
+                isActive("/admin/data-mahasiswa") ? 'bg-[#0026A0] text-white font-semibold' : 'text-white hover:bg-[#0026A0]'
+              }`}
             >
               <span className="material-icons mr-3 text-2xl">group</span>
               {sidebarOpen && "Data Mahasiswa"}
-            </a>
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/admin/progres-mahasiswa"
+              className={`flex items-center ${
+                sidebarOpen ? "px-4 py-3" : "justify-center py-3"
+              } rounded-lg ${
+                isActive("/admin/progres-mahasiswa") ? 'bg-[#0026A0] text-white font-semibold' : 'text-white hover:bg-[#0026A0]'
+              }`}
+            >
+              <span className="material-icons mr-3 text-2xl">donut_large</span>
+              {sidebarOpen && "Progres Mahasiswa"}
+            </Link>
           </li>
         </ul>
       </div>
       <div>
-        <a
+        <Link
           href="/login"
           className={`flex items-center ${
             sidebarOpen ? "px-4 py-3" : "justify-center py-3"
@@ -80,7 +108,7 @@ export default function Sidebar({ sidebarOpen }) {
         >
           <span className="material-icons mr-3 text-2xl">logout</span>
           {sidebarOpen && "Keluar"}
-        </a>
+        </Link>
       </div>
     </aside>
   );

@@ -1,7 +1,7 @@
 "use client";
 export default function Header({ onToggle, openProfile, setOpenProfile, profileRef }) {
   return (
-    <header className="w-full bg-[#EEEEEE] flex items-center justify-between px-6 py-4.5 shadow">
+    <header className="w-full bg-[#EEEEEE] flex items-center justify-between px-6 py-4.5 shadow sticky top-0 z-10">
       <button
         className="material-icons text-gray-700 cursor-pointer"
         onClick={onToggle}
