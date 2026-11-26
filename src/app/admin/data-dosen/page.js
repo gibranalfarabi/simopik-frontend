@@ -16,11 +16,11 @@ export default function DataDosen() {
   const [isAddOpen, setIsAddOpen] = useState(false);
 
   const [dosenData, setDosenData] = useState([
-    { id: 1, nama: "Dr. Agus Santoso", nip: "197812122005011001", prodi: "Budidaya Perairan",email: "gibranalfarabi21@students.unila.ac.id", peran: "Dosen Pembimbing" },
-    { id: 2, nama: "Dr. Siti Aminah", nip: "197901012005012002", prodi: "Ilmu Kelautan",email: "siti@unila.ac.id", peran: "Ketua Jurusan" },
-    { id: 3, nama: "Ir. Budi Hartono, M.Eng.", nip: "198002022008011003", prodi: "Teknologi Hasil Perikanan",email: "budi@unila.ac.id", peran: "Koordinator Program Studi" },
-    { id: 4, nama: "Dr. Lina Marlina", nip: "198103032009012004", prodi: "Ilmu Kelautan",email: "lina@unila.ac.id", peran: "Dosen Pembimbing" },
-    { id: 5, nama: "Dr. Michael Jackson", nip: "199912122009022005", prodi: "Ilmu Kelautan",email: "michael@unila.ac.id", peran: "Dosen Pembimbing" },
+    { id: 1, nama: "Dr. Agus Santoso", nip: "197812122005011001", prodi: "Budidaya Perairan", email: "gibranalfarabi21@students.unila.ac.id", peran: "Dosen Pembimbing" },
+    { id: 2, nama: "Dr. Siti Aminah", nip: "197901012005012002", prodi: "Ilmu Kelautan", email: "siti@unila.ac.id", peran: "Ketua Jurusan" },
+    { id: 3, nama: "Ir. Budi Hartono, M.Eng.", nip: "198002022008011003", prodi: "Teknologi Hasil Perikanan", email: "budi@unila.ac.id", peran: "Koordinator Program Studi" },
+    { id: 4, nama: "Dr. Lina Marlina", nip: "198103032009012004", prodi: "Ilmu Kelautan", email: "lina@unila.ac.id", peran: "Dosen Pembimbing" },
+    { id: 5, nama: "Dr. Michael Jackson", nip: "199912122009022005", prodi: "Ilmu Kelautan", email: "michael@unila.ac.id", peran: "Dosen Pembimbing" },
   ]);
 
   useEffect(() => {
@@ -48,7 +48,6 @@ export default function DataDosen() {
     if (!ok) return;
     try {
       setIsDeletingId(id);
-      // TODO: panggil API delete jika tersedia
       setDosenData((prev) => prev.filter((x) => x.id !== id));
     } finally {
       setIsDeletingId(null);
@@ -68,7 +67,7 @@ export default function DataDosen() {
       <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
       {/* Main Content */}
-      <div className={`flex-1 ${sidebarOpen ? "ml-64" : "ml-20"} flex flex-col transition-all duration-300`}>
+      <div className={`flex-1 min-w-0 ${sidebarOpen ? "ml-64" : "ml-20"} flex flex-col transition-all duration-300`}>
         {/* Header */}
         <Header
           onToggle={() => setSidebarOpen((prev) => !prev)}
@@ -81,10 +80,10 @@ export default function DataDosen() {
         <main className="flex-1 px-8">
           <h1 className="text-xl font-bold mt-6 mb-5 font-poppins">Data Dosen</h1>
 
-          <div className="flex justify-end mb-3 mr-20">
+          <div className="flex justify-end mb-3">
             <button
               onClick={() => setIsAddOpen(true)}
-              className="bg-[#3F87F5] text-white px-2 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer"
+              className="bg-[#3F87F5] text-white px-3 py-1.5 rounded text-sm font-medium hover:bg-blue-700 hover:cursor-pointer"
             >
               + Tambah
             </button>
@@ -93,40 +92,40 @@ export default function DataDosen() {
           <div className="bg-white rounded-lg shadow-lg p-6 mb-10">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-base font-semibold">Daftar Dosen</h2>
-                <input
-                  type="text"
-                  placeholder="Cari..."
-                  className="border border-gray-400 rounded px-3 py-1.5 text-sm"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  aria-label="Pencarian data dosen"
-                />
+              <input
+                type="text"
+                placeholder="Cari..."
+                className="border border-gray-400 rounded px-3 py-1.5 text-sm"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Pencarian data dosen"
+              />
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+            <div className="w-full">
+              <table className="w-full table-fixed text-sm">
                 <thead>
                   <tr className="bg-gray-100 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
-                    <th className="px-4 py-3">No</th>
-                    <th className="px-4 py-3 min-w-[180px]">Nama</th>
-                    <th className="px-4 py-3">NIP</th>
-                    <th className="px-4 py-3 min-w-[150px]">Program Studi</th>
-                    <th className="px-4 py-3 ">Email</th>
-                    <th className="px-4 py-3">Peran</th>
-                    <th className="px-4 py-3 text-center">Aksi</th>
+                    <th className="px-3 py-3 w-12 text-center">No</th>
+                    <th className="px-3 py-3">Nama</th>
+                    <th className="px-3 py-3 w-42">NIP</th>
+                    <th className="px-3 py-3">Program Studi</th>
+                    <th className="px-3 py-3">Email</th>
+                    <th className="px-3 py-3">Peran</th>
+                    <th className="px-3 py-3 w-16 text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {visibleData.length > 0 ? (
                     visibleData.map((item, index) => (
-                      <tr key={item.id} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0 overflow-x-auto">
-                        <td className="px-4 py-3 text-center">{startIndex + index + 1}</td>
-                        <td className="px-4 py-3">{item.nama}</td>
-                        <td className="px-4 py-3 ">{item.nip}</td>
-                        <td className="px-4 py-3 ">{item.prodi}</td>
-                        <td className="px-4 py-3 min-w-[150px]">{item.email}</td>
-                        <td className="px-4 py-3 ">{item.peran}</td>
-                        <td className="px-4 py-3">
+                      <tr key={item.id} className="hover:bg-gray-50 border-b border-gray-200 last:border-b-0">
+                        <td className="px-3 py-3 text-center">{startIndex + index + 1}</td>
+                        <td className="px-3 py-3 break-words">{item.nama}</td>
+                        <td className="px-3 py-3 break-all">{item.nip}</td>
+                        <td className="px-3 py-3 break-words">{item.prodi}</td>
+                        <td className="px-3 py-3 break-all">{item.email}</td>
+                        <td className="px-3 py-3 break-words">{item.peran}</td>
+                        <td className="px-3 py-3">
                           <div className="flex items-center justify-center">
                             <button
                               className="text-red-500 hover:text-red-700 cursor-pointer"
@@ -168,9 +167,8 @@ export default function DataDosen() {
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                   <button
                     key={page}
-                    className={`px-3 py-1 rounded text-sm select-none ${
-                      page === currentPage ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100 text-gray-700"
-                    }`}
+                    className={`px-3 py-1 rounded text-sm select-none ${page === currentPage ? "bg-gray-200 text-gray-900" : "hover:bg-gray-100 text-gray-700"
+                      }`}
                     onClick={() => setCurrentPage(page)}
                     aria-current={page === currentPage ? "page" : undefined}
                   >

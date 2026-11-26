@@ -9,7 +9,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.simopik.biz.id";  
+  const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.simopik.biz.id";
   const router = useRouter();
 
   return (
@@ -66,11 +66,11 @@ export default function Login() {
               }
               setMessage(data?.message || "Login berhasil");
               if (data?.token) {
-                try { localStorage.setItem("token", data.token); } catch {}
+                try { localStorage.setItem("token", data.token); } catch { }
               }
               if (data?.user) {
-                try { 
-                  localStorage.setItem("user", JSON.stringify(data.user)); 
+                try {
+                  localStorage.setItem("user", JSON.stringify(data.user));
                 } catch (error) {
                   console.error("Gagal menyimpan data user:", error);
                 }
